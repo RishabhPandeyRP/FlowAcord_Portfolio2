@@ -166,31 +166,144 @@ export default function ControlFreaksSection() {
                   {/* Visual Graph Preview */}
                   <div
                     style={{
-                      height: "120px",
                       backgroundColor: "#110E2E",
                       borderRadius: "10px",
                       border: "1px solid rgba(159, 142, 244, 0.12)",
-                      display: "flex",
-                      alignItems: "flex-end",
                       padding: "16px 20px",
-                      gap: "8px",
-                      justifyContent: "space-between",
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: "14px",
                     }}
                   >
-                    {[40, 55, 35, 70, 60, 85, 95, 75, 90, 80, 100, 88].map((h, i) => (
-                      <div key={i} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: "6px" }}>
-                        <div
+                    {/* Graph Sub-header */}
+                    <div
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                      }}
+                    >
+                      <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                        <span
                           style={{
-                            width: "100%",
-                            maxWidth: "28px",
-                            height: `${h}%`,
-                            background: i === 10 ? "var(--brand-primary)" : "rgba(113, 102, 243, 0.28)",
-                            borderRadius: "4px 4px 0 0",
-                            transition: "height 0.3s ease",
+                            fontFamily: "var(--font-sans)",
+                            fontSize: "11px",
+                            fontWeight: 700,
+                            letterSpacing: "0.05em",
+                            color: "var(--brand-secondary)",
+                            textTransform: "uppercase",
                           }}
-                        />
+                        >
+                          Monthly Cash Inflow & Velocity
+                        </span>
+                        <span
+                          style={{
+                            fontSize: "10px",
+                            padding: "2px 6px",
+                            borderRadius: "4px",
+                            backgroundColor: "rgba(16, 185, 129, 0.15)",
+                            color: "#10B981",
+                            fontWeight: 600,
+                          }}
+                        >
+                          +28.4% YoY
+                        </span>
                       </div>
-                    ))}
+                      <span
+                        style={{
+                          fontFamily: "var(--font-mono)",
+                          fontSize: "11px",
+                          color: "var(--text-gray-400)",
+                        }}
+                      >
+                        Peak: ₹18.4L (Nov)
+                      </span>
+                    </div>
+
+                    {/* Chart Bars */}
+                    <div
+                      style={{
+                        height: "110px",
+                        display: "flex",
+                        alignItems: "flex-end",
+                        gap: "8px",
+                        justifyContent: "space-between",
+                        position: "relative",
+                        paddingTop: "6px",
+                      }}
+                    >
+                      {/* Subtle horizontal baseline grid */}
+                      <div
+                        style={{
+                          position: "absolute",
+                          left: 0,
+                          right: 0,
+                          top: "40%",
+                          borderTop: "1px dashed rgba(159, 142, 244, 0.08)",
+                          pointerEvents: "none",
+                        }}
+                      />
+                      {[
+                        { m: "Jan", h: 42 },
+                        { m: "Feb", h: 56 },
+                        { m: "Mar", h: 38 },
+                        { m: "Apr", h: 68 },
+                        { m: "May", h: 60 },
+                        { m: "Jun", h: 82 },
+                        { m: "Jul", h: 90 },
+                        { m: "Aug", h: 74 },
+                        { m: "Sep", h: 88 },
+                        { m: "Oct", h: 80 },
+                        { m: "Nov", h: 100 },
+                        { m: "Dec", h: 85 },
+                      ].map((bar, i) => (
+                        <div
+                          key={i}
+                          style={{
+                            flex: 1,
+                            height: "100%",
+                            display: "flex",
+                            flexDirection: "column",
+                            justifyContent: "flex-end",
+                            alignItems: "center",
+                            gap: "6px",
+                          }}
+                        >
+                          <div
+                            style={{
+                              width: "100%",
+                              maxWidth: "28px",
+                              height: `${bar.h}%`,
+                              background:
+                                i === 10
+                                  ? "linear-gradient(180deg, #CEB4F5 0%, #7166F3 100%)"
+                                  : "linear-gradient(180deg, rgba(131, 119, 247, 0.55) 0%, rgba(113, 102, 243, 0.18) 100%)",
+                              borderRadius: "4px 4px 2px 2px",
+                              boxShadow:
+                                i === 10
+                                  ? "0 0 14px rgba(113, 102, 243, 0.55)"
+                                  : "none",
+                              border:
+                                i === 10
+                                  ? "1px solid rgba(206, 180, 245, 0.8)"
+                                  : "1px solid rgba(159, 142, 244, 0.15)",
+                              transition: "all 0.3s ease",
+                            }}
+                          />
+                          <span
+                            style={{
+                              fontFamily: "var(--font-sans)",
+                              fontSize: "10px",
+                              fontWeight: i === 10 ? 700 : 500,
+                              color: i === 10 ? "var(--brand-secondary)" : "var(--text-gray-400)",
+                              letterSpacing: "0.02em",
+                            }}
+                          >
+                            {bar.m}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
 
                   {/* AI Advisory Note */}

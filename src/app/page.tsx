@@ -12,9 +12,12 @@ import FaqSection from "@/components/FaqSection";
 import WormholeCta from "@/components/WormholeCta";
 import Footer from "@/components/Footer";
 
+import ButtonHoverEffect from "@/components/ButtonHoverEffect";
+
 export default function Home() {
   return (
     <main style={{ minHeight: "100vh", backgroundColor: "var(--bg-black)" }}>
+      <ButtonHoverEffect />
       {/* 1. Hero & Ticker Strip */}
       <Hero />
 
