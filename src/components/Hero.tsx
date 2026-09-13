@@ -235,16 +235,17 @@ export default function Hero() {
             transition={{ duration: 0.8, delay: 0.2, ease: customEase }}
             style={{
               fontSize: "clamp(34px, 6.8vw, 82px)",
-              fontWeight: 800,
-              letterSpacing: "-0.04em",
+              fontWeight: 400,
+              letterSpacing: "0.911em",
               lineHeight: 1.05,
               color: "#f5f5f5",
               marginBottom: "24px",
             }}
           >
             Your Business Has Already Started.<br />
-            Now Make It Smarter.
+            Now Make It <span style={{ color: "#ceb4f5", fontStyle: "italic" }}>Smarter.</span>
           </motion.h1>
+
 
           <motion.p
             initial={{ opacity: 0, y: 25 }}

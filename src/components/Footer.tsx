@@ -121,7 +121,7 @@ export default function Footer() {
           }}
         >
           <div>
-            © {new Date().getFullYear()} FLOWACORD Technologies. All rights reserved. &ldquo;ALIGN. ACCELERATE. GROW.&rdquo;
+            © {new Date().getFullYear()} FLOWACORD. All rights reserved. &ldquo;ALIGN. ACCELERATE. GROW.&rdquo;
           </div>
           <div style={{ display: "flex", gap: "20px" }}>
             <span style={{ color: "var(--brand-light)" }}>ENTERPRISE PRIVACY GUARANTEE</span>

@@ -13,10 +13,10 @@ const geistMono = Geist_Mono({
 });
 
 const poppins = Poppins({
-  weight: ["400", "500", "600", "700", "800"],
-  style: ["normal", "italic"],
+  weight: ["600"],
+  style: ["italic"],
   subsets: ["latin"],
-  variable: "--font-poppins",
+  variable: "--font-poppins-ref",
 });
 
 export const metadata: Metadata = {
@@ -33,7 +33,11 @@ export const metadata: Metadata = {
     "connected business platform",
     "ALIGN ACCELERATE GROW",
   ],
+  icons: {
+    icon: { url: "/Artboard 2.svg", type: "image/svg+xml" },
+  },
 };
+
 
 export default function RootLayout({
   children,

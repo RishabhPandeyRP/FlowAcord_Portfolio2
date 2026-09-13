@@ -1,3 +1,67 @@
+/* ==========================================
+   @font-face — Local Brand Fonts
+   ========================================== */
+
+/* Neulis Alt — Primary Font */
+@font-face {
+  font-family: "Neulis Alt";
+  src: url("/font/NeulisAlt-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Neulis Alt";
+  src: url("/font/NeulisAlt-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Neulis Alt";
+  src: url("/font/NeulisAlt-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Neulis Alt";
+  src: url("/font/NeulisAlt-SemiBoldItalic.woff2") format("woff2");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Neulis Alt";
+  src: url("/font/NeulisAlt-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Neulis Alt";
+  src: url("/font/NeulisAlt-ExtraBold.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Neulis Alt";
+  src: url("/font/NeulisAlt-Black.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Poppins SemiBold Italic — Secondary / Accent Font
+   (loaded via Google Fonts in layout.tsx, referenced here as CSS var) */
+
 :root {
   --bg-black: #070614;
   --bg-card: #0E0C22;
@@ -31,10 +95,11 @@
   --border-subtle: #121028;
   --border-light: #28244E;
 
-  --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Neulis Alt", var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --font-poppins: var(--font-poppins), var(--font-sans);
+  --font-poppins: var(--font-poppins-ref), "Neulis Alt", var(--font-sans);
 }
+
 
 * {
   box-sizing: border-box;
