@@ -1,0 +1,327 @@
+"use client";
+
+import React, { useState } from "react";
+import { ArrowRight, Menu, X } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import FlowacordLogo from "./FlowacordLogo";
+import { customEase } from "./MotionWrappers";
+
+export default function Hero() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const navLinks = [
+    { label: "Tally Connect", href: "#tally" },
+    { label: "FlowBiz", href: "#flowbiz" },
+    { label: "FlowHRMS", href: "#flowhrms" },
+    { label: "Industries", href: "#industries" },
+    { label: "Philosophy", href: "#philosophy" },
+  ];
+
+  const tickerItems = [
+    { num: "01", label: "KEEP TALLY INTACT" },
+    { num: "02", label: "FLOWBIZ CRM & OPS" },
+    { num: "03", label: "FLOWHRMS & PAYROLL" },
+    { num: "04", label: "WHATSAPP AUTOMATION" },
+    { num: "05", label: "ZERO DISRUPTION DEPLOY" },
+    { num: "06", label: "REAL-TIME SYNC" },
+    { num: "07", label: "EXECUTIVE MIS DASHBOARDS" },
+    { num: "08", label: "ROLE-BASED ACCESS" },
+  ];
+
+  return (
+    <section
+      style={{
+        width: "100%",
+        position: "relative",
+        overflow: "hidden",
+        background: "linear-gradient(135deg, #7166f3 0%, #7d72f7 50%, #6357ec 100%)",
+        color: "#f5f5f5",
+        boxShadow: "0 10px 40px rgba(113, 102, 243, 0.18)",
+      }}
+    >
+      {/* Background Motion Video & Poster Image with Gemini Logo Removed */}
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          width: "100%",
+          height: "100%",
+          overflow: "hidden",
+          zIndex: 1,
+          pointerEvents: "none",
+        }}
+      >
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          poster="/hero-bg-image.jpg"
+          style={{
+            position: "absolute",
+            top: "50%",
+            left: "50%",
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            transform: "translate(-50%, -50%)",
+            opacity: 0.65,
+          }}
+        >
+          <source src="/hero-motion-bg-clean.mp4" type="video/mp4" />
+        </video>
+
+        {/* Ambient Purple Gradient & Contrast Mask to ensure high readability */}
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            background: "linear-gradient(135deg, rgba(7, 6, 20, 0.90) 0%, rgba(18, 14, 46, 0.72) 48%, rgba(113, 102, 243, 0.28) 100%)",
+          }}
+        />
+
+        {/* Bottom Fade into Obsidian Ticker Strip */}
+        <div
+          style={{
+            position: "absolute",
+            bottom: 0,
+            left: 0,
+            right: 0,
+            height: "140px",
+            background: "linear-gradient(to top, #070614, transparent)",
+          }}
+        />
+      </div>
+
+      {/* Main Full-Width Hero Content Container */}
+      <div
+        style={{
+          width: "100%",
+          maxWidth: "1380px",
+          margin: "0 auto",
+          padding: "28px clamp(16px, 4vw, 64px) clamp(50px, 8vw, 84px) clamp(16px, 4vw, 64px)",
+          position: "relative",
+          zIndex: 2,
+        }}
+      >
+        {/* Navigation Bar inside Full-Width Hero */}
+        <motion.nav
+          initial={{ opacity: 0, y: -24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: customEase }}
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            marginBottom: "clamp(48px, 8vw, 84px)",
+            position: "relative",
+            zIndex: 20,
+          }}
+        >
+          {/* Brand Logo */}
+          <FlowacordLogo size={32} textColor="#f5f5f5" acordColor="#ceb4f5" />
+
+          {/* Desktop Nav links & CTA */}
+          <div className="desktop-nav">
+            <div
+              style={{
+                display: "flex",
+                gap: "24px",
+                fontSize: "14px",
+                fontWeight: 500,
+                color: "rgba(245, 245, 245, 0.9)",
+              }}
+            >
+              {navLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  style={{ transition: "opacity 0.2s" }}
+                  onMouseOver={(e) => (e.currentTarget.style.opacity = "0.7")}
+                  onMouseOut={(e) => (e.currentTarget.style.opacity = "1")}
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+
+            <a
+              href="#contact"
+              className="btn-primary"
+              style={{
+                padding: "9px 22px",
+                borderRadius: "9999px",
+                fontSize: "13px",
+              }}
+            >
+              Request Demo
+            </a>
+          </div>
+
+          {/* Mobile Hamburger Button */}
+          <button
+            className="mobile-nav-toggle"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label="Toggle Navigation"
+          >
+            {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </motion.nav>
+
+        {/* Mobile Navigation Drawer */}
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.25 }}
+              style={{
+                position: "absolute",
+                top: "84px",
+                left: "16px",
+                right: "16px",
+                backgroundColor: "rgba(7, 6, 20, 0.96)",
+                backdropFilter: "blur(20px)",
+                border: "1px solid rgba(206, 180, 245, 0.3)",
+                borderRadius: "14px",
+                padding: "24px 20px",
+                zIndex: 30,
+                boxShadow: "0 20px 50px rgba(0,0,0,0.8)",
+                display: "flex",
+                flexDirection: "column",
+                gap: "16px",
+              }}
+            >
+              {navLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  style={{
+                    fontSize: "15px",
+                    fontWeight: 600,
+                    color: "var(--text-white)",
+                    padding: "8px 0",
+                    borderBottom: "1px solid rgba(255,255,255,0.08)",
+                  }}
+                >
+                  {link.label}
+                </a>
+              ))}
+              <a
+                href="#contact"
+                onClick={() => setMobileMenuOpen(false)}
+                className="btn-primary"
+                style={{
+                  textAlign: "center",
+                  padding: "12px",
+                  borderRadius: "8px",
+                  fontWeight: 600,
+                  marginTop: "8px",
+                }}
+              >
+                Schedule Executive Demo
+              </a>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Hero Main Content */}
+        <div style={{ maxWidth: "920px", position: "relative", zIndex: 2 }}>
+          <motion.h1
+            initial={{ opacity: 0, y: 35 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2, ease: customEase }}
+            style={{
+              fontSize: "clamp(34px, 6.8vw, 82px)",
+              fontWeight: 800,
+              letterSpacing: "-0.04em",
+              lineHeight: 1.05,
+              color: "#f5f5f5",
+              marginBottom: "24px",
+            }}
+          >
+            Your Business Has Already Started.<br />
+            Now Make It Smarter.
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 25 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 0.35, ease: customEase }}
+            style={{
+              fontSize: "clamp(15px, 2vw, 22px)",
+              fontWeight: 500,
+              lineHeight: 1.5,
+              color: "rgba(245, 245, 245, 0.9)",
+              maxWidth: "640px",
+              marginBottom: "36px",
+            }}
+          >
+            Don&apos;t replace everything. Connect everything. Flowacord brings your people,
+            processes, data, and existing technology into seamless alignment.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.48, ease: customEase }}
+            className="hero-cta-group"
+            style={{ display: "flex", alignItems: "center", gap: "16px", flexWrap: "wrap" }}
+          >
+            <a
+              href="#contact"
+              className="btn-primary"
+              style={{
+                padding: "16px 32px",
+                borderRadius: "9999px",
+                fontSize: "15px",
+                textAlign: "center",
+              }}
+            >
+              Schedule Executive Demo
+              <ArrowRight size={17} />
+            </a>
+
+            <a
+              href="#architecture"
+              className="btn-secondary"
+              style={{
+                padding: "15px 26px",
+                borderRadius: "9999px",
+                fontSize: "15px",
+                textAlign: "center",
+              }}
+            >
+              How Flowacord Works
+              <ArrowRight size={16} />
+            </a>
+          </motion.div>
+        </div>
+      </div>
+
+      {/* Full-Width Infinite Feature Marquee Ticker */}
+      <div className="infinite-ticker-wrapper">
+        <div className="infinite-ticker-inner">
+          <div className="infinite-ticker-track">
+            {tickerItems.map((item, idx) => (
+              <div key={`track1-${idx}`} className="infinite-ticker-item">
+                <span className="infinite-ticker-num">[ {item.num} ]</span>
+                <span className="infinite-ticker-label">{item.label}</span>
+              </div>
+            ))}
+          </div>
+          <div className="infinite-ticker-track" aria-hidden="true">
+            {tickerItems.map((item, idx) => (
+              <div key={`track2-${idx}`} className="infinite-ticker-item">
+                <span className="infinite-ticker-num">[ {item.num} ]</span>
+                <span className="infinite-ticker-label">{item.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
