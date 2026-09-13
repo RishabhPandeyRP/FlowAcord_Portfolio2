@@ -32,11 +32,14 @@ export default function Hero() {
     <section
       style={{
         width: "100%",
+        minHeight: "100vh",
         position: "relative",
         overflow: "hidden",
         background: "linear-gradient(135deg, #7166f3 0%, #7d72f7 50%, #6357ec 100%)",
         color: "#f5f5f5",
         boxShadow: "0 10px 40px rgba(113, 102, 243, 0.18)",
+        display: "flex",
+        flexDirection: "column",
       }}
     >
       {/* Background Motion Video & Poster Image with Gemini Logo Removed */}
@@ -102,6 +105,9 @@ export default function Hero() {
           padding: "28px clamp(16px, 4vw, 64px) clamp(50px, 8vw, 84px) clamp(16px, 4vw, 64px)",
           position: "relative",
           zIndex: 2,
+          flex: 1,
+          display: "flex",
+          flexDirection: "column",
         }}
       >
         {/* Navigation Bar inside Full-Width Hero */}
@@ -113,9 +119,10 @@ export default function Hero() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            marginBottom: "clamp(48px, 8vw, 84px)",
+            marginBottom: "0",
             position: "relative",
             zIndex: 20,
+            flexShrink: 0,
           }}
         >
           {/* Brand Logo */}
@@ -228,77 +235,79 @@ export default function Hero() {
         </AnimatePresence>
 
         {/* Hero Main Content */}
-        <div style={{ maxWidth: "920px", position: "relative", zIndex: 2 }}>
-          <motion.h1
-            initial={{ opacity: 0, y: 35 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: customEase }}
-            style={{
-              fontSize: "clamp(34px, 6.8vw, 82px)",
-              fontWeight: 400,
-              letterSpacing: "0.911em",
-              lineHeight: 1.05,
-              color: "#f5f5f5",
-              marginBottom: "24px",
-            }}
-          >
-            Your Business Has Already Started.<br />
-            Now Make It <span style={{ color: "#ceb4f5", fontStyle: "italic" }}>Smarter.</span>
-          </motion.h1>
-
-
-          <motion.p
-            initial={{ opacity: 0, y: 25 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.35, ease: customEase }}
-            style={{
-              fontSize: "clamp(15px, 2vw, 22px)",
-              fontWeight: 500,
-              lineHeight: 1.5,
-              color: "rgba(245, 245, 245, 0.9)",
-              maxWidth: "640px",
-              marginBottom: "36px",
-            }}
-          >
-            Don&apos;t replace everything. Connect everything. Flowacord brings your people,
-            processes, data, and existing technology into seamless alignment.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.48, ease: customEase }}
-            className="hero-cta-group"
-            style={{ display: "flex", alignItems: "center", gap: "16px", flexWrap: "wrap" }}
-          >
-            <a
-              href="#contact"
-              className="btn-primary"
+        <div style={{ flex: 1, display: "flex", alignItems: "center" }}>
+          <div style={{ maxWidth: "920px", position: "relative", zIndex: 2 }}>
+            <motion.h1
+              initial={{ opacity: 0, y: 35 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.2, ease: customEase }}
               style={{
-                padding: "16px 32px",
-                borderRadius: "9999px",
-                fontSize: "15px",
-                textAlign: "center",
+                fontSize: "clamp(34px, 6.8vw, 82px)",
+                fontWeight: 400,
+                letterSpacing: "-0.04em",
+                lineHeight: 1.05,
+                color: "#f5f5f5",
+                marginBottom: "24px",
               }}
             >
-              Schedule Executive Demo
-              <ArrowRight size={17} />
-            </a>
+              Build Business, Your Way.<br />
+              Make It <span style={{ color: "#ceb4f5", fontStyle: "italic" }}>Smarter.</span>
+            </motion.h1>
 
-            <a
-              href="#architecture"
-              className="btn-secondary"
+
+            <motion.p
+              initial={{ opacity: 0, y: 25 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, delay: 0.35, ease: customEase }}
               style={{
-                padding: "15px 26px",
-                borderRadius: "9999px",
-                fontSize: "15px",
-                textAlign: "center",
+                fontSize: "clamp(15px, 2vw, 22px)",
+                fontWeight: 500,
+                lineHeight: 1.5,
+                color: "rgba(245, 245, 245, 0.9)",
+                maxWidth: "640px",
+                marginBottom: "36px",
               }}
             >
-              How Flowacord Works
-              <ArrowRight size={16} />
-            </a>
-          </motion.div>
+              Don&apos;t replace everything. Connect everything. Flowacord brings your people,
+              processes, data, and existing technology into seamless alignment.
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.48, ease: customEase }}
+              className="hero-cta-group"
+              style={{ display: "flex", alignItems: "center", gap: "16px", flexWrap: "wrap" }}
+            >
+              <a
+                href="#contact"
+                className="btn-primary"
+                style={{
+                  padding: "16px 32px",
+                  borderRadius: "9999px",
+                  fontSize: "15px",
+                  textAlign: "center",
+                }}
+              >
+                Schedule Executive Demo
+                <ArrowRight size={17} />
+              </a>
+
+              <a
+                href="#architecture"
+                className="btn-secondary"
+                style={{
+                  padding: "15px 26px",
+                  borderRadius: "9999px",
+                  fontSize: "15px",
+                  textAlign: "center",
+                }}
+              >
+                How Flowacord Works
+                <ArrowRight size={16} />
+              </a>
+            </motion.div>
+          </div>
         </div>
       </div>
 
