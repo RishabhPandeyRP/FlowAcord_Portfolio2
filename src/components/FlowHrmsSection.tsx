@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { UserCheck, Clock, Wallet, Award } from "lucide-react";
+import { UserCheck, Clock, Wallet, Award, ChevronRight } from "lucide-react";
 import { FadeInWhenVisible, StaggerContainer, StaggerItem, AnimatedCounter } from "./MotionWrappers";
 
 export default function FlowHrmsSection() {
@@ -20,6 +20,26 @@ export default function FlowHrmsSection() {
             Engineered specifically for Indian organizations. Manage attendance, payroll,
             statutory compliance, and employee performance without spreadsheets or manual paperwork.
           </p>
+
+          <a
+            href="http://hrms.flowacord.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "8px",
+              padding: "14px 28px",
+              fontSize: "14px",
+              fontWeight: 600,
+              borderRadius: "10px",
+              marginTop: "8px",
+            }}
+          >
+            Launch FlowHRMS
+            <ChevronRight size={16} />
+          </a>
         </FadeInWhenVisible>
 
         {/* 4 Feature Cards Grid */}

@@ -178,7 +178,9 @@ export default function FlowBizSection() {
                   </p>
 
                   <a
-                    href="#contact"
+                    href="http://biz.flowacord.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="btn-primary"
                     style={{
                       display: "inline-flex",
@@ -190,7 +192,7 @@ export default function FlowBizSection() {
                       borderRadius: "10px",
                     }}
                   >
-                    Deploy {modules[activeTab].label}
+                    Launch FlowBiz
                     <ChevronRight size={16} />
                   </a>
                 </div>
