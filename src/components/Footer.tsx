@@ -54,8 +54,8 @@ export default function Footer() {
               </div>
               <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "10px", fontSize: "13px", color: "var(--text-gray-300)" }}>
                 <li><a href="#tally" style={{ transition: "color 0.2s" }} onMouseOver={(e) => e.currentTarget.style.color = "#FFF"} onMouseOut={(e) => e.currentTarget.style.color = "var(--text-gray-300)"}>Tally Compatibility</a></li>
-                <li><a href="http://biz.flowacord.com/" target="_blank" rel="noopener noreferrer" style={{ transition: "color 0.2s" }} onMouseOver={(e) => e.currentTarget.style.color = "#FFF"} onMouseOut={(e) => e.currentTarget.style.color = "var(--text-gray-300)"}>FlowBiz Operations & CRM</a></li>
-                <li><a href="http://hrms.flowacord.com/" target="_blank" rel="noopener noreferrer" style={{ transition: "color 0.2s" }} onMouseOver={(e) => e.currentTarget.style.color = "#FFF"} onMouseOut={(e) => e.currentTarget.style.color = "var(--text-gray-300)"}>FlowHRMS & Payroll</a></li>
+                <li><a href="#flowbiz" style={{ transition: "color 0.2s" }} onMouseOver={(e) => e.currentTarget.style.color = "#FFF"} onMouseOut={(e) => e.currentTarget.style.color = "var(--text-gray-300)"}>FlowBiz Operations & CRM</a></li>
+                <li><a href="#flowhrms" style={{ transition: "color 0.2s" }} onMouseOver={(e) => e.currentTarget.style.color = "#FFF"} onMouseOut={(e) => e.currentTarget.style.color = "var(--text-gray-300)"}>FlowHRMS & Payroll</a></li>
                 <li><a href="#dashboard" style={{ transition: "color 0.2s" }} onMouseOver={(e) => e.currentTarget.style.color = "#FFF"} onMouseOut={(e) => e.currentTarget.style.color = "var(--text-gray-300)"}>Executive MIS Dashboard</a></li>
                 <li><a href="#adoption" style={{ transition: "color 0.2s" }} onMouseOver={(e) => e.currentTarget.style.color = "#FFF"} onMouseOut={(e) => e.currentTarget.style.color = "var(--text-gray-300)"}>Custom Modules</a></li>
               </ul>
@@ -98,7 +98,7 @@ export default function Footer() {
 
                 <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
                   <Globe size={16} color="var(--brand-secondary)" style={{ flexShrink: 0 }} />
-                  <a href="http://www.flowacord.com" target="_blank" rel="noopener noreferrer" style={{ color: "var(--brand-light)" }}>www.flowacord.com</a>
+                  <span>www.flowacord.com</span>
                 </div>
               </div>
             </div>
