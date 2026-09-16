@@ -8,6 +8,7 @@ import ControlFreaksSection from "@/components/ControlFreaksSection";
 import AdoptionSection from "@/components/AdoptionSection";
 import IndustriesSection from "@/components/IndustriesSection";
 import VisionSection from "@/components/VisionSection";
+import FounderSection from "@/components/FounderSection";
 import FaqSection from "@/components/FaqSection";
 import WormholeCta from "@/components/WormholeCta";
 import Footer from "@/components/Footer";
@@ -48,7 +49,10 @@ export default function Home() {
       {/* 10. Vision & Brand Philosophy: ALIGN. ACCELERATE. GROW. */}
       <VisionSection />
 
-      {/* 11. Frequently Asked Questions */}
+      {/* 11. Founder's Note — Human Trust Hook */}
+      <FounderSection />
+
+      {/* 12. Frequently Asked Questions */}
       <FaqSection />
 
       {/* 12. Final CTA with Executive Strategy Booking */}
