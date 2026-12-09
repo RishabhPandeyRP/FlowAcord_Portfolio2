@@ -243,7 +243,7 @@ export default function ArchitectureSection() {
                   New Capabilities
                 </h4>
                 <p style={{ fontSize: "12px", lineHeight: "1.6", color: "var(--text-gray-300)" }}>
-                  FlowBiz CRM, FlowHRMS, Automated Approvals & AI Dashboards
+                  FlowBiz for your Tally books, FlowHRMS for your people, and AI answers from live data
                 </p>
               </motion.div>
             </div>

@@ -54,8 +54,8 @@ export default function Footer() {
               </div>
               <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "10px", fontSize: "13px", color: "var(--text-gray-300)" }}>
                 <li><a href="#tally" style={{ transition: "color 0.2s" }} onMouseOver={(e) => e.currentTarget.style.color = "#FFF"} onMouseOut={(e) => e.currentTarget.style.color = "var(--text-gray-300)"}>Tally Compatibility</a></li>
-                <li><a href="#flowbiz" style={{ transition: "color 0.2s" }} onMouseOver={(e) => e.currentTarget.style.color = "#FFF"} onMouseOut={(e) => e.currentTarget.style.color = "var(--text-gray-300)"}>FlowBiz Operations & CRM</a></li>
-                <li><a href="#flowhrms" style={{ transition: "color 0.2s" }} onMouseOver={(e) => e.currentTarget.style.color = "#FFF"} onMouseOut={(e) => e.currentTarget.style.color = "var(--text-gray-300)"}>FlowHRMS & Payroll</a></li>
+                <li><a href="#flowbiz" style={{ transition: "color 0.2s" }} onMouseOver={(e) => e.currentTarget.style.color = "#FFF"} onMouseOut={(e) => e.currentTarget.style.color = "var(--text-gray-300)"}>FlowBiz: Tally on Every Screen</a></li>
+                <li><a href="#flowhrms" style={{ transition: "color 0.2s" }} onMouseOver={(e) => e.currentTarget.style.color = "#FFF"} onMouseOut={(e) => e.currentTarget.style.color = "var(--text-gray-300)"}>FlowHRMS: Phone-first HR</a></li>
                 <li><a href="#dashboard" style={{ transition: "color 0.2s" }} onMouseOver={(e) => e.currentTarget.style.color = "#FFF"} onMouseOut={(e) => e.currentTarget.style.color = "var(--text-gray-300)"}>Executive MIS Dashboard</a></li>
                 <li><a href="#adoption" style={{ transition: "color 0.2s" }} onMouseOver={(e) => e.currentTarget.style.color = "#FFF"} onMouseOut={(e) => e.currentTarget.style.color = "var(--text-gray-300)"}>Custom Modules</a></li>
               </ul>
@@ -129,6 +129,10 @@ export default function Footer() {
             <span>SECURITY</span>
           </div>
         </div>
+        <p style={{ marginTop: "18px", fontSize: "11px", lineHeight: 1.6, color: "var(--text-gray-500)", fontFamily: "var(--font-sans)" }}>
+          FlowBiz is an independent product and is not made by or affiliated with Tally Solutions.
+          Tally, TallyPrime and Tally.ERP 9 are trademarks of their respective owner.
+        </p>
       </div>
     </footer>
   );

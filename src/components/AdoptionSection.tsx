@@ -49,7 +49,7 @@ export default function AdoptionSection() {
             {
               step: "03",
               title: "Empower Your Teams",
-              desc: "Equip your sales team with FlowBiz CRM on mobile, and your HR team with 1-click compliant FlowHRMS payroll.",
+              desc: "Give owners and accountants live Tally books on the phone with FlowBiz, and give your team phone check-ins, leave and one-tap approvals with FlowHRMS.",
               icon: Users,
             },
             {

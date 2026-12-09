@@ -1,4 +1,5 @@
 import Hero from "@/components/Hero";
+import ProductsSection from "@/components/ProductsSection";
 import ProblemSection from "@/components/ProblemSection";
 import ArchitectureSection from "@/components/ArchitectureSection";
 import TallySection from "@/components/TallySection";
@@ -20,6 +21,9 @@ export default function Home() {
       <ButtonHoverEffect />
       {/* 1. Hero & Ticker Strip */}
       <Hero />
+
+      {/* 1b. Products overview: FlowBiz & FlowHRMS */}
+      <ProductsSection />
 
       {/* 2. Problem: Disconnected Systems */}
       <ProblemSection />

@@ -1,77 +1,78 @@
 "use client";
 
 import React, { useState } from "react";
-import { Users, MessageSquare, CheckSquare, FileText, BarChart3, Bot, ChevronRight } from "lucide-react";
+import { RefreshCw, BarChart3, BellRing, ArrowLeftRight, Sparkles, ChevronRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FadeInWhenVisible, customEase } from "./MotionWrappers";
+import GooglePlayButton, { PLAY_STORE_LINKS } from "./GooglePlayButton";
 
 export default function FlowBizSection() {
   const [activeTab, setActiveTab] = useState(0);
 
   const modules = [
     {
-      id: "crm",
-      label: "CRM & Sales",
-      icon: Users,
-      title: "Complete Pipeline & Lead Intelligence",
-      description: "Manage leads, track field sales representatives, generate instant quotations, and forecast revenue with live closing probabilities.",
+      id: "sync",
+      label: "Live Tally Sync",
+      icon: RefreshCw,
+      title: "Your Tally books, online all day",
+      description: "Install the free FlowBiz connector on the computer where Tally is open. Ledgers, stock items and every voucher come online in the background, and your team keeps working in Tally as before.",
       features: [
-        "Multi-stage deal pipelines customized for your sales cycle",
-        "Field sales geo-tracking and automated visit logs",
-        "Instant PDF quotation generation with customer discount limits",
-        "Lead attribution across WhatsApp, web, IndiaMART, and referrals",
+        "Masters and every voucher sync automatically, in the background",
+        "Only what changed is sent, so sync stays fast even on large companies",
+        "Several Tally computers on the same books, with automatic takeover if one goes offline",
+        "Data stays online when the Tally computer is off, and catches up when it is back",
       ],
     },
     {
-      id: "whatsapp",
-      label: "WhatsApp & Email",
-      icon: MessageSquare,
-      title: "Omnichannel Automated Communication",
-      description: "Trigger transactional WhatsApp updates, payment reminders, order confirmations, and dispatch alerts directly to your customers.",
+      id: "reports",
+      label: "Reports & Receivables",
+      icon: BarChart3,
+      title: "Reports that match Tally to the paisa",
+      description: "Trial Balance, P&L, Balance Sheet, Stock Summary, Day Book, Sales, Purchase and GST summary for any period, with drill-down from a total to the vouchers behind it.",
       features: [
-        "Automated WhatsApp order updates & payment links",
-        "Multi-agent shared team inbox with role assignments",
-        "Rich media catalog sharing and dynamic price quotes",
-        "Bulk broadcast campaigns with template approvals",
+        "Trial Balance, P&L and Balance Sheet computed from your own vouchers",
+        "Who owes you and whom you owe, bill by bill, with ageing and due dates",
+        "Party statements with the opening balance, to share or print as a PDF",
+        "A health check of the business and a \"Pay these by\" list",
       ],
     },
     {
-      id: "workflows",
-      label: "Tasks & Approvals",
-      icon: CheckSquare,
-      title: "Frictionless Internal Operations",
-      description: "Replace verbal instructions and WhatsApp groups with structured tasks, multi-tier purchase approvals, and credit authorizations.",
+      id: "reminders",
+      label: "Payment Reminders",
+      icon: BellRing,
+      title: "Reminders that collect, on your schedule",
+      description: "FlowBiz follows up with customers who owe you by WhatsApp and email, so nobody has to chase payments by hand.",
       features: [
-        "Multi-level approval chains for special pricing & credit extensions",
-        "Purchase Order verification before dispatch execution",
-        "SLA monitoring with escalation alerts for pending approvals",
-        "Automated recurring task assignments for operations teams",
+        "Daily, weekly, monthly, on chosen dates or every few days",
+        "Rules for minimum days overdue and minimum amount; Sundays and holidays skipped",
+        "Tone steps up from friendly to firm to final, each with a Razorpay payment link",
+        "A morning digest of the day's collections",
       ],
     },
     {
-      id: "documents",
-      label: "Documents & Invoicing",
-      icon: FileText,
-      title: "Automated Document Workflows",
-      description: "Centralize pro-forma invoices, delivery challans, GST e-way bills, and vendor purchase agreements in one verified repository.",
+      id: "entries",
+      label: "Entries & Reconciliation",
+      icon: ArrowLeftRight,
+      title: "Two-way with Tally, and proof it matches",
+      description: "Record sales, receipts and payments from the web or your phone. FlowBiz posts each one into Tally, reads it back to make sure it landed, and confirms.",
       features: [
-        "1-click GST pro-forma invoice and delivery challan generation",
-        "Secure cloud repository for purchase orders and vendor agreements",
-        "Automated digital signing and customer acknowledgment capture",
-        "Seamless export into supported Tally and ERP accounting ledgers",
+        "Entries posted into Tally and verified, usually in about 3 seconds",
+        "A data error, such as a ledger that does not exist, is shown at once",
+        "Upload a bank or party statement (PDF or Excel) and see every line that does not match",
+        "Check books with Tally compares voucher counts by month and type",
       ],
     },
     {
       id: "ai",
-      label: "AI & Dashboards",
-      icon: Bot,
-      title: "Intelligent Operational Insights",
-      description: "Empower business owners with real-time dashboards, automated daily summaries, and predictive inventory warnings.",
+      label: "FlowBiz AI & Connect",
+      icon: Sparkles,
+      title: "AI that acts safely, and an app for your customers",
+      description: "Ask about your business in plain words, and give your customers their own live view of bills and ledger with FlowBiz Connect.",
       features: [
-        "Executive cash flow runway & collection projections",
-        "AI-driven customer churn warnings and re-order triggers",
-        "Automated daily 8:00 PM WhatsApp executive digest",
-        "Cross-department performance heatmaps and KPI dashboards",
+        "Ask by typing or by voice: who owes the most, this month's sales, cash in hand",
+        "AI drafts vouchers and reminders; nothing is posted until you confirm",
+        "An MCP server lets AI assistants such as Claude read your books, with your permission",
+        "FlowBiz Connect (paid add-on): customers see bills and ledger live and order from your price list",
       ],
     },
   ];
@@ -82,14 +83,14 @@ export default function FlowBizSection() {
         {/* Header */}
         <FadeInWhenVisible amount={0.25} style={{ textAlign: "center", marginBottom: "64px" }}>
           <div className="tag-badge tag-badge-center">
-            FLOWBIZ OPERATIONS & CRM
+            FLOWBIZ: TALLY ON EVERY SCREEN
           </div>
           <h2 className="section-title section-title-center">
-            Your business. Connected.
+            Keep Tally. See everything.
           </h2>
           <p className="section-subtitle section-subtitle-center" style={{ marginTop: "16px" }}>
-            FlowBiz acts as an intelligent layer connecting sales, customers, WhatsApp automation,
-            and operational workflows into unified clarity.
+            FlowBiz puts your TallyPrime books online. Reports, outstanding bills, cash and bank are
+            live on the web and on your phone, and entries you record in FlowBiz go into Tally within seconds.
           </p>
         </FadeInWhenVisible>
 
@@ -177,22 +178,27 @@ export default function FlowBizSection() {
                     {modules[activeTab].description}
                   </p>
 
-                  <a
-                    href="#contact"
-                    className="btn-primary"
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: "8px",
-                      padding: "12px 24px",
-                      fontSize: "13px",
-                      fontWeight: 600,
-                      borderRadius: "10px",
-                    }}
-                  >
-                    Deploy {modules[activeTab].label}
-                    <ChevronRight size={16} />
-                  </a>
+                  <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: "12px" }}>
+                    <a
+                      href="https://biz.flowacord.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-primary"
+                      style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: "8px",
+                        padding: "12px 24px",
+                        fontSize: "13px",
+                        fontWeight: 600,
+                        borderRadius: "10px",
+                      }}
+                    >
+                      Start free trial
+                      <ChevronRight size={16} />
+                    </a>
+                    <GooglePlayButton product="FlowBiz" href={PLAY_STORE_LINKS.flowbiz} />
+                  </div>
                 </div>
 
                 {/* Right Feature Checklist */}
@@ -254,6 +260,10 @@ export default function FlowBizSection() {
               </motion.div>
             </AnimatePresence>
           </div>
+          <p style={{ marginTop: "20px", textAlign: "center", fontSize: "11px", lineHeight: 1.6, color: "var(--text-gray-500)" }}>
+            FlowBiz is an independent product and is not made by or affiliated with Tally Solutions.
+            Tally, TallyPrime and Tally.ERP 9 are trademarks of their respective owner.
+          </p>
         </FadeInWhenVisible>
       </div>
     </section>
