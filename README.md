@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Flowacord — Marketing Site
 
-## Getting Started
+Single-page marketing site for **Flowacord** (ALIGN. ACCELERATE. GROW.), the connected business technology platform for growing Indian enterprises. It covers FlowBiz, FlowHRMS and Tally integration.
 
-First, run the development server:
+## Stack
+
+- [Next.js](https://nextjs.org) 16 (App Router) with React 19 and TypeScript
+- [Framer Motion](https://motion.dev) and [GSAP](https://gsap.com) for animation
+- [lucide-react](https://lucide.dev) for icons
+- Fonts: local **Neulis Alt** (`public/font`, loaded in `globals.css`), plus Geist and Poppins via `next/font`
+
+> This Next.js version has breaking changes from older releases. Check `node_modules/next/dist/docs/` before changing framework-level code (see `AGENTS.md`).
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Script          | What it does                 |
+| --------------- | ---------------------------- |
+| `npm run dev`   | Start the dev server         |
+| `npm run build` | Build for production         |
+| `npm run start` | Serve the production build   |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project layout
 
-## Learn More
+```
+src/
+  app/
+    layout.tsx     Metadata, fonts, favicon
+    page.tsx       The page: sections in order
+    globals.css    Brand fonts, theme variables, shared styles
+  components/      One file per page section, plus shared helpers
+public/            Logo artboards, fonts, hero video and image
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Page sections
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`src/app/page.tsx` renders these components in order:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. `Hero`: hero and ticker strip
+2. `ProblemSection`: disconnected systems
+3. `ArchitectureSection`: the Flowacord ecosystem
+4. `TallySection`: keep Tally, keep what works
+5. `FlowBizSection`: operations and CRM suite
+6. `FlowHrmsSection`: workforce and payroll suite
+7. `ControlFreaksSection`: owner dashboard and AI intelligence
+8. `AdoptionSection`: practical adoption
+9. `IndustriesSection`: industry solutions
+10. `VisionSection`: vision and brand philosophy
+11. `FaqSection`: frequently asked questions
+12. `WormholeCta`: final call to action
+13. `Footer`
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Shared helpers: `ButtonHoverEffect` (global button hover), `MotionWrappers` (fade, stagger, scale and counter animations) and `FlowacordLogo`.
