@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { UserCheck, Clock, Wallet, Award } from "lucide-react";
+import { Clock, CheckCheck, Route, Wallet, ArrowUpRight } from "lucide-react";
+import GooglePlayButton, { PLAY_STORE_LINKS } from "./GooglePlayButton";
 import { FadeInWhenVisible, StaggerContainer, StaggerItem, AnimatedCounter } from "./MotionWrappers";
 
 export default function FlowHrmsSection() {
@@ -11,14 +12,14 @@ export default function FlowHrmsSection() {
         {/* Header */}
         <FadeInWhenVisible amount={0.25} style={{ textAlign: "center", marginBottom: "64px" }}>
           <div className="tag-badge tag-badge-center">
-            FLOWHRMS WORKFORCE & PAYROLL
+            FLOWHRMS: PHONE-FIRST HR
           </div>
           <h2 className="section-title section-title-center">
             People. Processes. Performance.
           </h2>
           <p className="section-subtitle section-subtitle-center" style={{ marginTop: "16px" }}>
-            Engineered specifically for Indian organizations. Manage attendance, payroll,
-            statutory compliance, and employee performance without spreadsheets or manual paperwork.
+            FlowHRMS replaces registers, WhatsApp follow-ups and spreadsheets with one phone-first system.
+            Staff check in, apply for leave, log field visits and finish tasks with proof. Managers approve from one screen.
           </p>
         </FadeInWhenVisible>
 
@@ -26,37 +27,33 @@ export default function FlowHrmsSection() {
         <StaggerContainer
           staggerDelay={0.12}
           amount={0.2}
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-            gap: "24px",
-            marginBottom: "56px",
-          }}
+          className="hrms-cards-grid"
+          style={{ marginBottom: "56px" }}
         >
           {[
             {
               icon: Clock,
-              tag: "01 — ATTENDANCE & LEAVE",
-              title: "Geo-fenced Mobile & Biometric",
-              desc: "Accurate mobile check-in for on-field sales teams and biometric sync for factory workers with automated shift rostering.",
+              tag: "01 — ATTENDANCE",
+              title: "Check in from the phone",
+              desc: "One-tap check-in inside each work location's map area. Outside it, staff give a reason and the manager decides. Time comes from the server, and check-ins save offline.",
+            },
+            {
+              icon: CheckCheck,
+              tag: "02 — LEAVE & OVERTIME",
+              title: "Approvals in one tap",
+              desc: "The approver marks each leave Paid or Unpaid, so there are no balance sheets to keep. Overtime counts only when a manager approves the minutes.",
+            },
+            {
+              icon: Route,
+              tag: "03 — FIELD VISITS & TASKS",
+              title: "Proof of work, built in",
+              desc: "Going out, Reached a place, Back at office, with road distance and travel allowance worked out per km. Tasks can require a photo taken in the app.",
             },
             {
               icon: Wallet,
-              tag: "02 — STATUTORY PAYROLL",
-              title: "1-Click Compliant Payroll",
-              desc: "Automated calculations for PF, ESIC, Professional Tax, and TDS with digital payslip delivery directly on WhatsApp and email.",
-            },
-            {
-              icon: UserCheck,
-              tag: "03 — ONBOARDING & KYC",
-              title: "Paperless Employee Lifecycle",
-              desc: "Digital candidate offer letters, Aadhaar/PAN KYC document repository, asset tracking, and verified exit clearance workflows.",
-            },
-            {
-              icon: Award,
-              tag: "04 — APPRAISALS & KPIS",
-              title: "Transparent Performance",
-              desc: "Define quarterly OKRs, conduct 360-degree performance reviews, and link employee incentives directly to actual sales outcomes.",
+              tag: "04 — PAYROLL INPUTS",
+              title: "Payroll from real attendance",
+              desc: "Payable days come from approved attendance, leave and late marks. The run locks once approved, after an accountant sign-off. Statutory rates are set by your accountant.",
             },
           ].map((card, idx) => {
             const Icon = card.icon;
@@ -143,10 +140,10 @@ export default function FlowHrmsSection() {
             }}
           >
             {[
-              { tag: "PAYROLL", customValue: <span>1-Click</span>, label: "Salary & Payslip Generation" },
-              { tag: "COMPLIANCE", customValue: <AnimatedCounter to={100} suffix="%" duration={1.8} />, label: "PF, ESIC & PT Filing Accuracy" },
-              { tag: "TIME SAVED", customValue: <AnimatedCounter to={85} suffix="%" duration={1.8} />, label: "Reduction in HR Paperwork" },
-              { tag: "ADOPTION", customValue: <span>&lt; 3 Days</span>, label: "Average Setup & Rollout Time" },
+              { tag: "MODULES", customValue: <AnimatedCounter to={10} duration={1.4} />, label: "Switch on only the ones you need" },
+              { tag: "ROLLOUT", customValue: <span>Same day</span>, label: "Add locations, upload staff, start on phones" },
+              { tag: "BULK UPLOAD", customValue: <AnimatedCounter to={500} duration={1.8} />, label: "Staff per Excel sheet" },
+              { tag: "FREE TRIAL", customValue: <AnimatedCounter to={30} suffix=" days" duration={1.4} />, label: "Self sign-up at hrms.flowacord.com" },
             ].map((stat, idx) => (
               <div
                 key={idx}
@@ -189,6 +186,23 @@ export default function FlowHrmsSection() {
                 </div>
               </div>
             ))}
+          </div>
+        </FadeInWhenVisible>
+
+        {/* Get started: free trial and Android app */}
+        <FadeInWhenVisible delay={0.25} amount={0.3}>
+          <div style={{ display: "flex", justifyContent: "center", alignItems: "center", flexWrap: "wrap", gap: "12px", marginTop: "32px" }}>
+            <a
+              href="https://hrms.flowacord.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary"
+              style={{ padding: "13px 24px", borderRadius: "9999px", fontSize: "14px" }}
+            >
+              Start 30-day free trial
+              <ArrowUpRight size={16} />
+            </a>
+            <GooglePlayButton product="FlowHRMS" href={PLAY_STORE_LINKS.flowhrms} />
           </div>
         </FadeInWhenVisible>
       </div>

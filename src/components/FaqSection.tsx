@@ -15,15 +15,15 @@ export default function FaqSection() {
     },
     {
       q: "What is the relationship between Flowacord, FlowBiz, and FlowHRMS?",
-      a: "FLOWACORD is the enterprise technology company and connected ecosystem. FlowBiz is our operations and CRM suite (managing leads, sales pipelines, WhatsApp automation, and approval workflows). FlowHRMS is our workforce suite (handling attendance, leaves, compliant payroll, and performance). Both run seamlessly on the unified Flowacord data layer.",
+      a: "Flowacord is the company behind both products. FlowBiz puts your TallyPrime books online: live reports, bill-by-bill receivables, WhatsApp and email payment reminders, and entries that post back into Tally within seconds. FlowHRMS is a phone-first HR system for attendance, leave, field visits, tasks with proof and payroll inputs. Use either one on its own, or both.",
     },
     {
       q: "How does WhatsApp automation work for our business?",
-      a: "Flowacord integrates directly with official WhatsApp business communication to automate payment reminders with embedded UPI links, send instant invoice PDFs, notify customers of dispatch status, and provide sales reps with an omnichannel shared inbox.",
+      a: "FlowBiz sends payment reminders to customers who owe you by WhatsApp and email, on a schedule you set. The tone steps up from friendly to firm to final, each reminder can carry a Razorpay payment link, and you get a morning digest of the day's collections. FlowHRMS uses WhatsApp to invite your staff.",
     },
     {
       q: "Can our on-ground sales representatives use Flowacord on mobile?",
-      a: "Yes. Flowacord provides a mobile-first interface for field teams. Sales reps can view live customer ledger balances, check product inventory, generate price quotes, and log meeting notes on the go — even with intermittent internet connectivity.",
+      a: "Yes. In the FlowBiz phone app, your team sees parties, outstanding bills, reports and statements, records new entries, and logs sales visit check-ins. In FlowHRMS, field staff check in, log field visits in three taps and finish tasks with photo proof, and check-ins are saved when the network drops.",
     },
     {
       q: "How long does implementation take?",
@@ -35,7 +35,7 @@ export default function FaqSection() {
     },
     {
       q: "How is our sensitive financial and customer data secured?",
-      a: "Flowacord enforces enterprise-grade role-based access control. Field staff and sales executives see only their assigned accounts, while complete profit margins, ledger balances, and bank statements remain strictly visible only to business owners and authorized directors.",
+      a: "Each person sees only what you allow. In FlowBiz, you choose which companies and sections your accountant, partners and managers can see, and data is encrypted in transit and at rest. In FlowHRMS, managers see only their own team, nobody can approve their own request, and important changes go into an activity log that cannot be edited.",
     },
     {
       q: "How do we get started with Flowacord?",

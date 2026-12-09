@@ -19,8 +19,8 @@ export default function ControlFreaksSection() {
             Built for decision makers.
           </h2>
           <p className="section-subtitle section-subtitle-center" style={{ marginTop: "16px" }}>
-            A single glass pane for the business owner. Real-time cash flow, live sales pipeline,
-            pending approvals, and automated AI alerts — accessible anytime from phone or desktop.
+            A single glass pane for the business owner. Live cash and bank, sales, outstanding bills,
+            collections and AI answers — accessible anytime from phone or desktop.
           </p>
         </FadeInWhenVisible>
 
@@ -65,7 +65,7 @@ export default function ControlFreaksSection() {
                 Strict Financial Privacy
               </h4>
               <p style={{ fontSize: "13px", lineHeight: "1.6", color: "var(--text-gray-300)" }}>
-                Field reps see only their assigned accounts, while confidential margins and bank balances stay exclusive to owners.
+                Invite your accountant, partners and managers. Each person sees only the companies and sections you allow.
               </p>
             </div>
           </motion.div>
@@ -152,13 +152,13 @@ export default function ControlFreaksSection() {
                     </div>
                     <div style={{ backgroundColor: "#15123A", padding: "16px", borderRadius: "10px", border: "1px solid rgba(159, 142, 244, 0.12)" }}>
                       <div style={{ fontFamily: "var(--font-sans)", fontSize: "11px", color: "var(--text-gray-400)", marginBottom: "4px" }}>
-                        FIELD REPS ACTIVE
+                        SALES VISITS TODAY
                       </div>
                       <div style={{ fontSize: "20px", fontWeight: 800, color: "var(--text-white)" }}>
-                        18 / 20
+                        18
                       </div>
                       <div style={{ fontSize: "11px", color: "#10B981", marginTop: "4px", fontWeight: 600 }}>
-                        90% on-route check-in
+                        Checked in by your team
                       </div>
                     </div>
                   </div>
@@ -321,7 +321,7 @@ export default function ControlFreaksSection() {
                   >
                     <Sparkles size={16} strokeWidth={2.2} style={{ color: "var(--brand-light)", flexShrink: 0, marginTop: "2px" }} />
                     <div style={{ fontSize: "12px", color: "var(--brand-light)", lineHeight: "1.5" }}>
-                      <strong>FLOWACORD AI ADVISORY:</strong> 4 dealer accounts have exceeded credit terms by 15+ days. Automated WhatsApp payment links dispatched with dynamic QR codes.
+                      <strong>FLOWACORD AI ADVISORY:</strong> 4 dealer accounts have exceeded credit terms by 15+ days. Payment reminders with Razorpay links sent on WhatsApp.
                     </div>
                   </div>
                 </div>
@@ -348,27 +348,27 @@ export default function ControlFreaksSection() {
                 </div>
               </div>
               <h4 style={{ fontSize: "16px", fontWeight: 700, color: "var(--text-white)", marginBottom: "6px" }}>
-                Daily 8:00 PM Summary
+                Morning Collections Digest
               </h4>
               <p style={{ fontSize: "13px", lineHeight: "1.6", color: "var(--text-gray-300)" }}>
-                Receive a crisp executive summary of daily billings, collections, and team attendance directly on your phone every evening.
+                Start the day with a WhatsApp digest of the day&apos;s collections, straight from your live Tally books.
               </p>
             </div>
 
             <div className="enterprise-card" style={{ padding: "26px 24px" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
                 <span style={{ fontFamily: "var(--font-sans)", fontSize: "11px", color: "var(--brand-secondary)", fontWeight: 700, letterSpacing: "0.06em" }}>
-                  PREDICTIVE CASH FLOW
+                  BUSINESS INSIGHTS
                 </span>
                 <div style={{ width: "32px", height: "32px", borderRadius: "8px", backgroundColor: "rgba(113, 102, 243, 0.12)", border: "1px solid rgba(206, 180, 245, 0.2)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--brand-light)" }}>
                   <TrendingUp size={16} strokeWidth={2.2} />
                 </div>
               </div>
               <h4 style={{ fontSize: "16px", fontWeight: 700, color: "var(--text-white)", marginBottom: "6px" }}>
-                Intelligent Forecasting
+                Business Health Check
               </h4>
               <p style={{ fontSize: "13px", lineHeight: "1.6", color: "var(--text-gray-300)" }}>
-                Flowacord analyzes payment histories to project 30-day incoming receivables and impending vendor payment obligations.
+                A health check of your business and a &quot;Pay these by&quot; list, worked out from your live books with ageing and due dates.
               </p>
             </div>
           </motion.div>

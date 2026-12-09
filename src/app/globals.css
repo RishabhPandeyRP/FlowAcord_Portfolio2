@@ -436,6 +436,81 @@ input {
   opacity: 1 !important;
 }
 
+/* "Get it on Google Play" button */
+.play-store-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 18px 7px 12px;
+  border-radius: 12px;
+  background: #05040f;
+  border: 1px solid rgba(206, 180, 245, 0.35);
+  color: #f5f5f5;
+  line-height: 1;
+  white-space: nowrap;
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.play-store-btn:hover {
+  border-color: rgba(206, 180, 245, 0.8);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(113, 102, 243, 0.25);
+}
+
+.play-store-btn:focus-visible {
+  outline: 2px solid var(--brand-light);
+  outline-offset: 3px;
+}
+
+.play-store-icon {
+  flex-shrink: 0;
+}
+
+.play-store-kicker {
+  display: block;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: rgba(245, 245, 245, 0.7);
+  margin-bottom: 3px;
+}
+
+.play-store-name {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .play-store-btn {
+    transition: none;
+  }
+
+  .play-store-btn:hover {
+    transform: none;
+  }
+}
+
+/* FlowHRMS feature cards: 4 across, 2 x 2, then 1 column */
+.hrms-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+@media (max-width: 1180px) {
+  .hrms-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .hrms-cards-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* Topology Cards Grid Responsive Layout */
 .topology-cards-grid {
   display: grid;
@@ -492,7 +567,20 @@ input {
   justify-content: center;
 }
 
-@media (max-width: 860px) {
+.desktop-nav-links {
+  gap: 24px;
+}
+
+@media (max-width: 1100px) {
+  .desktop-nav {
+    gap: 20px;
+  }
+  .desktop-nav-links {
+    gap: 18px;
+  }
+}
+
+@media (max-width: 960px) {
   .desktop-nav {
     display: none !important;
   }
@@ -603,5 +691,285 @@ input {
 
   .site-wrapper {
     padding: 0 16px;
+  }
+}
+
+/* ==========================================
+   Products Overview (FlowBiz + FlowHRMS)
+   ========================================== */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+.product-card {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-card);
+  background-repeat: no-repeat;
+  border: 1px solid rgba(159, 142, 244, 0.18);
+  border-radius: 20px;
+  padding: clamp(22px, 3vw, 36px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  scroll-margin-top: 56px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+  border-color: rgba(206, 180, 245, 0.34);
+  box-shadow: 0 24px 60px rgba(113, 102, 243, 0.16);
+}
+
+.product-features-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 22px;
+}
+
+.product-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.product-preview {
+  background: #080617;
+  border: 1px solid rgba(159, 142, 244, 0.16);
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.product-preview--hrms {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* FlowBiz: dashed Tally <-> FlowBiz link with two pulses */
+.product-preview-line {
+  position: relative;
+  flex: 1;
+  min-width: 36px;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, rgba(159, 142, 244, 0.45) 0 6px, transparent 6px 12px);
+}
+
+.product-preview-pulse {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent-green);
+  box-shadow: 0 0 12px var(--accent-green);
+  transform: translate(-50%, -50%);
+  animation: product-pulse 2.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.product-preview-pulse--reverse {
+  background: var(--brand-light);
+  box-shadow: 0 0 12px var(--brand-light);
+  animation-direction: reverse;
+  animation-delay: 1.4s;
+}
+
+@keyframes product-pulse {
+  0% { left: 0%; opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+
+/* FlowHRMS: map area with a geofence circle and a pin */
+.product-preview-map {
+  position: relative;
+  width: 104px;
+  height: 92px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #0B0920;
+  background-image:
+    linear-gradient(rgba(159, 142, 244, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(159, 142, 244, 0.08) 1px, transparent 1px);
+  background-size: 13px 13px;
+  border: 1px solid rgba(159, 142, 244, 0.14);
+}
+
+.product-preview-geofence {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  border: 1.5px dashed rgba(0, 255, 136, 0.55);
+  background: rgba(0, 255, 136, 0.07);
+}
+
+.product-preview-pin {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brand-light);
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 0 6px rgba(206, 180, 245, 0.6));
+}
+
+.product-preview-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid var(--brand-light);
+  transform: translate(-50%, -50%);
+  animation: product-ring 2.4s ease-out infinite;
+}
+
+@keyframes product-ring {
+  0% { transform: translate(-50%, -50%) scale(0.6); opacity: 0.8; }
+  100% { transform: translate(-50%, -50%) scale(2.2); opacity: 0; }
+}
+
+/* Hero: product dock under the CTA buttons */
+.hero-product-dock {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 660px;
+  margin-top: 32px;
+}
+
+.hero-product-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(7, 6, 20, 0.45);
+  border: 1px solid rgba(206, 180, 245, 0.22);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s ease;
+}
+
+.hero-product-card:hover {
+  border-color: rgba(206, 180, 245, 0.55);
+  background: rgba(113, 102, 243, 0.16);
+  transform: translateY(-2px);
+}
+
+.hero-product-card:hover .hero-product-arrow {
+  transform: translateX(3px);
+  color: #FFFFFF;
+}
+
+.hero-product-arrow {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: var(--brand-light);
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.product-sync-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background-color: #16133B;
+  border: 1px solid rgba(159, 142, 244, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brand-light);
+  flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+  .products-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 901px) {
+  .product-tagline {
+    min-height: 2.6em;
+  }
+}
+
+/* Two narrow cards side by side: drop the node sub-labels so the link line has room */
+@media (min-width: 901px) and (max-width: 1100px) {
+  .product-sync-sub {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-product-dock {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .product-features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-card-actions a {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .product-preview {
+    padding: 14px;
+  }
+
+  .product-sync-node {
+    gap: 8px !important;
+  }
+
+  .product-sync-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+  }
+
+  .product-sync-sub,
+  .product-preview-label {
+    display: none;
+  }
+
+  .product-preview-map {
+    width: 80px;
+  }
+
+  .product-preview--hrms {
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-preview-pulse,
+  .product-preview-ring {
+    animation: none;
+  }
+
+  .product-preview-pulse {
+    left: 50%;
+  }
+
+  .product-preview-pulse--reverse,
+  .product-preview-ring {
+    display: none;
   }
 }

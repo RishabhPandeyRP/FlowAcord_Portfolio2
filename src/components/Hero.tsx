@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { ArrowRight, BookOpenCheck, Menu, UserCheck, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import FlowacordLogo from "./FlowacordLogo";
 import { customEase } from "./MotionWrappers";
@@ -10,6 +10,7 @@ export default function Hero() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navLinks = [
+    { label: "Products", href: "#products" },
     { label: "Tally Connect", href: "#tally" },
     { label: "FlowBiz", href: "#flowbiz" },
     { label: "FlowHRMS", href: "#flowhrms" },
@@ -19,13 +20,28 @@ export default function Hero() {
 
   const tickerItems = [
     { num: "01", label: "KEEP TALLY INTACT" },
-    { num: "02", label: "FLOWBIZ CRM & OPS" },
-    { num: "03", label: "FLOWHRMS & PAYROLL" },
-    { num: "04", label: "WHATSAPP AUTOMATION" },
-    { num: "05", label: "ZERO DISRUPTION DEPLOY" },
-    { num: "06", label: "REAL-TIME SYNC" },
-    { num: "07", label: "EXECUTIVE MIS DASHBOARDS" },
-    { num: "08", label: "ROLE-BASED ACCESS" },
+    { num: "02", label: "FLOWBIZ: TALLY ON EVERY SCREEN" },
+    { num: "03", label: "FLOWHRMS: PHONE-FIRST HR" },
+    { num: "04", label: "TWO-WAY TALLY SYNC" },
+    { num: "05", label: "WHATSAPP PAYMENT REMINDERS" },
+    { num: "06", label: "MAP-AREA CHECK-INS" },
+    { num: "07", label: "APPROVALS IN ONE TAP" },
+    { num: "08", label: "BUILT FOR INDIAN BUSINESSES" },
+  ];
+
+  const heroProducts = [
+    {
+      href: "#product-flowbiz",
+      icon: BookOpenCheck,
+      accent: "Biz",
+      tagline: "Your Tally books, live on every screen.",
+    },
+    {
+      href: "#product-flowhrms",
+      icon: UserCheck,
+      accent: "HRMS",
+      tagline: "Phone-first HR for Indian teams.",
+    },
   ];
 
   return (
@@ -102,7 +118,7 @@ export default function Hero() {
           width: "100%",
           maxWidth: "1380px",
           margin: "0 auto",
-          padding: "28px clamp(16px, 4vw, 64px) clamp(50px, 8vw, 84px) clamp(16px, 4vw, 64px)",
+          padding: "28px clamp(16px, 4vw, 64px) 0",
           position: "relative",
           zIndex: 2,
           flex: 1,
@@ -131,9 +147,9 @@ export default function Hero() {
           {/* Desktop Nav links & CTA */}
           <div className="desktop-nav">
             <div
+              className="desktop-nav-links"
               style={{
                 display: "flex",
-                gap: "24px",
                 fontSize: "14px",
                 fontWeight: 500,
                 color: "rgba(245, 245, 245, 0.9)",
@@ -143,7 +159,7 @@ export default function Hero() {
                 <a
                   key={link.href}
                   href={link.href}
-                  style={{ transition: "opacity 0.2s" }}
+                  style={{ transition: "opacity 0.2s", whiteSpace: "nowrap" }}
                   onMouseOver={(e) => (e.currentTarget.style.opacity = "0.7")}
                   onMouseOut={(e) => (e.currentTarget.style.opacity = "1")}
                 >
@@ -235,22 +251,23 @@ export default function Hero() {
         </AnimatePresence>
 
         {/* Hero Main Content */}
-        <div style={{ flex: 1, display: "flex", alignItems: "center" }}>
-          <div style={{ maxWidth: "920px", position: "relative", zIndex: 2 }}>
+        {/* Equal space above and below keeps the block centred between the nav and the ticker */}
+        <div style={{ flex: 1, display: "flex", alignItems: "center", padding: "clamp(40px, 8vh, 96px) 0" }}>
+          <div style={{ maxWidth: "820px", position: "relative", zIndex: 2 }}>
             <motion.h1
               initial={{ opacity: 0, y: 35 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2, ease: customEase }}
               style={{
-                fontSize: "clamp(34px, 6.8vw, 82px)",
+                fontSize: "clamp(32px, 4.2vw, 60px)",
                 fontWeight: 400,
-                letterSpacing: "-0.04em",
-                lineHeight: 1.05,
+                letterSpacing: "-0.035em",
+                lineHeight: 1.08,
                 color: "#f5f5f5",
-                marginBottom: "24px",
+                marginBottom: "20px",
               }}
             >
-              Build Business, Your Way.<br />
+              Build Business, Your&nbsp;Way.<br />
               Make It <span style={{ color: "#ceb4f5", fontStyle: "italic" }}>Smarter.</span>
             </motion.h1>
 
@@ -260,12 +277,12 @@ export default function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.75, delay: 0.35, ease: customEase }}
               style={{
-                fontSize: "clamp(15px, 2vw, 22px)",
+                fontSize: "clamp(15px, 1.4vw, 19px)",
                 fontWeight: 500,
-                lineHeight: 1.5,
+                lineHeight: 1.55,
                 color: "rgba(245, 245, 245, 0.9)",
-                maxWidth: "640px",
-                marginBottom: "36px",
+                maxWidth: "600px",
+                marginBottom: "32px",
               }}
             >
               Don&apos;t replace everything. Connect everything. Flowacord brings your people,
@@ -306,6 +323,60 @@ export default function Hero() {
                 How Flowacord Works
                 <ArrowRight size={16} />
               </a>
+            </motion.div>
+
+            {/* Product Dock: FlowBiz & FlowHRMS */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.6, ease: customEase }}
+            >
+              <div
+                style={{
+                  marginTop: "36px",
+                  fontFamily: "var(--font-mono)",
+                  fontSize: "11px",
+                  fontWeight: 700,
+                  letterSpacing: "0.08em",
+                  color: "rgba(206, 180, 245, 0.9)",
+                }}
+              >
+                OUR PRODUCTS
+              </div>
+              <div className="hero-product-dock" style={{ marginTop: "12px" }}>
+                {heroProducts.map((product) => {
+                  const Icon = product.icon;
+                  return (
+                    <a key={product.href} href={product.href} className="hero-product-card">
+                      <span
+                        style={{
+                          width: "40px",
+                          height: "40px",
+                          borderRadius: "12px",
+                          background: "linear-gradient(135deg, #7166f3 0%, #9f8ef4 60%, #ceb4f5 100%)",
+                          boxShadow: "0 6px 18px rgba(113, 102, 243, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3)",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          color: "#FFFFFF",
+                          flexShrink: 0,
+                        }}
+                      >
+                        <Icon size={20} strokeWidth={2.2} />
+                      </span>
+                      <span style={{ minWidth: 0 }}>
+                        <span style={{ display: "block", fontSize: "17px", fontWeight: 700, letterSpacing: "-0.02em", color: "#f5f5f5" }}>
+                          Flow<span style={{ color: "#ceb4f5" }}>{product.accent}</span>
+                        </span>
+                        <span style={{ display: "block", fontSize: "13px", lineHeight: 1.4, color: "rgba(245, 245, 245, 0.78)" }}>
+                          {product.tagline}
+                        </span>
+                      </span>
+                      <ArrowRight size={18} className="hero-product-arrow" />
+                    </a>
+                  );
+                })}
+              </div>
             </motion.div>
           </div>
         </div>
