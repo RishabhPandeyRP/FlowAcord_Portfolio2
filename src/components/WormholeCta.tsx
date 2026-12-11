@@ -1,48 +1,162 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import React, { useEffect, useId, useRef, useState } from "react";
 import { FadeInWhenVisible, ScaleUpWhenVisible } from "./MotionWrappers";
+import {
+  CONTACT_PHONE_DISPLAY,
+  CONTACT_PHONE_TEL,
+  SOFTWARE_OPTIONS,
+  phoneLooksValid,
+  sendDemoRequest,
+  type DemoRequest,
+  type SendResult,
+  type SoftwareValue,
+} from "@/lib/demoRequest";
+
+const labelStyle: React.CSSProperties = {
+  display: "block",
+  fontSize: "14px",
+  fontFamily: "var(--font-sans)",
+  fontWeight: 600,
+  color: "var(--brand-light)",
+  marginBottom: "8px",
+};
+
+// 16px text so iOS Safari doesn't zoom on focus; min 48px tall for touch
+const fieldStyle: React.CSSProperties = {
+  width: "100%",
+  maxWidth: "100%",
+  minHeight: "48px",
+  backgroundColor: "#080617",
+  border: "1px solid rgba(159, 142, 244, 0.18)",
+  borderRadius: "10px",
+  padding: "12px 14px",
+  color: "#fff",
+  fontSize: "16px",
+  lineHeight: 1.25,
+  fontFamily: "var(--font-sans)",
+  outline: "none",
+};
+
+const errorTextStyle: React.CSSProperties = {
+  margin: "8px 0 0",
+  fontSize: "13px",
+  lineHeight: 1.45,
+  color: "#ffb4c0",
+};
+
+const linkStyle: React.CSSProperties = {
+  color: "inherit",
+  textDecoration: "underline",
+  textUnderlineOffset: "3px",
+};
+
+type CheckedField = "name" | "phone";
+
+const FIELD_MESSAGES: Record<CheckedField, string> = {
+  name: "Enter your name.",
+  phone: "Enter a 10-digit mobile number, or include the country code, like +91 98765 43210.",
+};
+
+const PROBLEM_MESSAGES: Record<Exclude<SendResult, { ok: true }>["reason"], string> = {
+  not_set_up: "Booking a demo here isn't available right now.",
+  too_soon: "Please wait a few seconds and try again.",
+  failed: "Your request didn't go through. Please try again.",
+};
+
+type Status = "idle" | "sending" | "sent";
 
 export default function WormholeCta() {
+  const sectionRef = useRef<HTMLElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const [formData, setFormData] = useState({
+  const uid = useId();
+  const [formData, setFormData] = useState<DemoRequest>({
     name: "",
     company: "",
     phone: "",
-    software: "Tally Prime",
+    software: "tally",
   });
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState<Status>("idle");
+  const [problem, setProblem] = useState<string | null>(null);
+  const [fieldError, setFieldError] = useState<CheckedField | null>(null);
+  const [sentPhone, setSentPhone] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (formData.name && formData.phone) {
-      setSubmitted(true);
-    }
+  const honeypotRef = useRef<HTMLInputElement>(null);
+
+  const updateField = (field: keyof DemoRequest, value: string) => {
+    setFormData((current) => ({ ...current, [field]: value }));
+    if (fieldError === field) setFieldError(null);
   };
 
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (status === "sending") return;
+    const request: DemoRequest = {
+      ...formData,
+      name: formData.name.trim(),
+      company: formData.company.trim(),
+      phone: formData.phone.trim(),
+    };
+    setProblem(null);
+    if (request.name.length < 2) {
+      setFieldError("name");
+      return;
+    }
+    if (!phoneLooksValid(request.phone)) {
+      setFieldError("phone");
+      return;
+    }
+    setFieldError(null);
+
+    // Only bots fill in the hidden field: show them the thank-you and send nothing
+    if (honeypotRef.current?.value) {
+      setSentPhone(request.phone);
+      setStatus("sent");
+      return;
+    }
+
+    setStatus("sending");
+    const result = await sendDemoRequest(request);
+    if (result.ok) {
+      setSentPhone(request.phone);
+      setStatus("sent");
+      return;
+    }
+    setStatus("idle");
+    setProblem(PROBLEM_MESSAGES[result.reason]);
+  };
+
+  const busy = status === "sending";
+  const describedBy = (field: CheckedField) =>
+    fieldError === field ? `${uid}-${field}-error` : undefined;
+  const fieldErrorText = (field: CheckedField) =>
+    fieldError === field ? (
+      <p id={`${uid}-${field}-error`} style={errorTextStyle}>
+        {FIELD_MESSAGES[field]}
+      </p>
+    ) : null;
+
   useEffect(() => {
+    const section = sectionRef.current;
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!section || !canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let animationId: number;
-    let width = (canvas.width = canvas.offsetWidth);
-    let height = (canvas.height = canvas.offsetHeight);
-
-    const handleResize = () => {
-      if (!canvas) return;
-      width = canvas.width = canvas.offsetWidth;
-      height = canvas.height = canvas.offsetHeight;
-    };
-
-    window.addEventListener("resize", handleResize);
-
+    // Drawing happens in CSS pixels; the backing store is scaled by DPR (max 2).
+    let width = 0;
+    let height = 0;
     let offset = 0;
+    let frameId: number | null = null;
+    let lastTime: number | null = null;
+    let inView = false;
 
-    const render = () => {
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let reduceMotion = motionQuery.matches;
+
+    const draw = () => {
       ctx.clearRect(0, 0, width, height);
+      if (width === 0 || height === 0) return;
 
       const centerX = width / 2;
       const bottomY = height * 0.96;
@@ -91,15 +205,8 @@ export default function WormholeCta() {
         ctx.stroke();
       }
 
-      // 3. Central singularity glow at the base
-      const glowGrad = ctx.createRadialGradient(
-        centerX,
-        bottomY,
-        0,
-        centerX,
-        bottomY,
-        width * 0.28
-      );
+      // 3. Glow at the base
+      const glowGrad = ctx.createRadialGradient(centerX, bottomY, 0, centerX, bottomY, width * 0.28);
       glowGrad.addColorStop(0, "rgba(206, 180, 245, 0.55)");
       glowGrad.addColorStop(0.3, "rgba(113, 102, 243, 0.35)");
       glowGrad.addColorStop(1, "rgba(7, 6, 20, 0)");
@@ -108,33 +215,101 @@ export default function WormholeCta() {
       ctx.beginPath();
       ctx.arc(centerX, bottomY, width * 0.28, 0, Math.PI * 2);
       ctx.fill();
-
-      offset += 0.0035;
-      animationId = requestAnimationFrame(render);
     };
 
-    render();
+    const tick = (now: number) => {
+      // Time-based so the speed matches the old 60 fps look on 90/120 Hz screens too
+      const dt = lastTime === null ? 16.67 : Math.min(now - lastTime, 50);
+      lastTime = now;
+      offset += 0.0035 * (dt / 16.67);
+      draw();
+      frameId = requestAnimationFrame(tick);
+    };
+
+    const stop = () => {
+      if (frameId !== null) cancelAnimationFrame(frameId);
+      frameId = null;
+      lastTime = null;
+    };
+
+    const start = () => {
+      if (frameId !== null || reduceMotion || !inView) return;
+      frameId = requestAnimationFrame(tick);
+    };
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const cssW = canvas.offsetWidth;
+      const cssH = canvas.offsetHeight;
+      const pxW = Math.round(cssW * dpr);
+      const pxH = Math.round(cssH * dpr);
+      if (canvas.width !== pxW || canvas.height !== pxH) {
+        canvas.width = pxW;
+        canvas.height = pxH;
+      }
+      width = cssW;
+      height = cssH;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      // Resizing clears the canvas; repaint now so a paused or still canvas isn't blank
+      draw();
+    };
+
+    resize();
+
+    const resizeObserver = typeof ResizeObserver !== "undefined" ? new ResizeObserver(resize) : null;
+    resizeObserver?.observe(canvas);
+
+    let intersectionObserver: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== "undefined") {
+      intersectionObserver = new IntersectionObserver(
+        ([entry]) => {
+          inView = entry.isIntersecting;
+          if (inView) start();
+          else stop();
+        },
+        { rootMargin: "100px 0px" }
+      );
+      intersectionObserver.observe(section);
+    } else {
+      inView = true;
+      start();
+    }
+
+    const onMotionChange = (e: MediaQueryListEvent) => {
+      reduceMotion = e.matches;
+      if (reduceMotion) {
+        stop();
+        draw();
+      } else {
+        start();
+      }
+    };
+    motionQuery.addEventListener("change", onMotionChange);
 
     return () => {
-      window.removeEventListener("resize", handleResize);
-      cancelAnimationFrame(animationId);
+      stop();
+      resizeObserver?.disconnect();
+      intersectionObserver?.disconnect();
+      motionQuery.removeEventListener("change", onMotionChange);
     };
   }, []);
 
   return (
     <section
+      ref={sectionRef}
       id="contact"
       style={{
         position: "relative",
-        padding: "120px 0 110px 0",
+        padding: "clamp(80px, 11vw, 120px) 0 clamp(72px, 10vw, 110px) 0",
         overflow: "hidden",
         backgroundColor: "var(--bg-black)",
         borderBottom: "1px solid var(--border-dark)",
       }}
     >
-      {/* 3D Hyperbolic Canvas Funnel Background */}
+      {/* Funnel animation behind the form */}
       <canvas
         ref={canvasRef}
+        aria-hidden="true"
         style={{
           position: "absolute",
           top: 0,
@@ -153,39 +328,17 @@ export default function WormholeCta() {
             textAlign: "center",
           }}
         >
-          {/* Tag */}
           <FadeInWhenVisible amount={0.25}>
-            {/* Pill Badge */}
-            <div
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "8px",
-                padding: "6px 18px",
-                backgroundColor: "rgba(113, 102, 243, 0.15)",
-                border: "1px solid rgba(159, 142, 244, 0.25)",
-                borderRadius: "9999px",
-                color: "var(--brand-light)",
-                fontFamily: "var(--font-sans)",
-                fontSize: "12px",
-                fontWeight: 700,
-                letterSpacing: "0.08em",
-                marginBottom: "28px",
-              }}
-            >
-              ALIGN • ACCELERATE • GROW
-            </div>
-
-            {/* Heading */}
             <h2
               style={{
-                fontSize: "clamp(44px, 6.4vw, 76px)",
+                fontSize: "clamp(34px, 6.4vw, 76px)",
                 fontWeight: 800,
                 letterSpacing: "-0.04em",
-                lineHeight: 1.02,
+                lineHeight: 1.04,
                 color: "var(--text-white)",
                 marginBottom: "20px",
                 textShadow: "0 10px 40px rgba(0,0,0,0.8)",
+                overflowWrap: "break-word",
               }}
             >
               Align your business.<br />
@@ -195,51 +348,51 @@ export default function WormholeCta() {
             <p
               style={{
                 fontSize: "16px",
-                lineHeight: "1.6",
+                lineHeight: 1.6,
                 color: "var(--text-gray-300)",
-                maxWidth: "580px",
-                margin: "0 auto 40px auto",
+                maxWidth: "520px",
+                margin: "0 auto clamp(28px, 5vw, 40px) auto",
               }}
             >
-              Connect Tally, streamline sales on WhatsApp, and automate workforce payroll.
-              Schedule a confidential 1-on-1 strategy demonstration for your leadership team.
+              Leave your details and we&apos;ll call you to set up a demo of FlowBiz or FlowHRMS.
             </p>
           </FadeInWhenVisible>
 
-          {/* Consultation Form */}
           <ScaleUpWhenVisible delay={0.15} amount={0.2} initialScale={0.95}>
-            {submitted ? (
+            {status === "sent" ? (
               <div
+                role="status"
                 style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "12px",
+                  display: "inline-block",
+                  maxWidth: "100%",
                   backgroundColor: "#0D2218",
                   border: "1px solid var(--accent-green)",
-                  padding: "20px 32px",
+                  padding: "18px clamp(18px, 4vw, 32px)",
                   borderRadius: "14px",
                   color: "var(--accent-green)",
                   fontFamily: "var(--font-sans)",
-                  fontSize: "14px",
+                  fontSize: "15px",
                   fontWeight: 600,
+                  lineHeight: 1.5,
                   boxShadow: "0 10px 30px rgba(0, 255, 136, 0.2)",
                 }}
               >
-                <CheckCircle2 size={20} />
-                <span>
-                  REQUEST RECEIVED. Ankit Kedia&apos;s executive advisory team will contact you within 4 business hours.
-                </span>
+                <p style={{ margin: 0 }}>
+                  Thanks, we&apos;ve got your request. We&apos;ll call you on {sentPhone} soon to set up
+                  your demo.
+                </p>
               </div>
             ) : (
               <form
                 onSubmit={handleSubmit}
+                aria-busy={busy}
                 className="enterprise-card"
                 style={{
-                  backgroundColor: "rgba(13, 10, 38, 0.9)",
-                  backdropFilter: "blur(14px)",
+                  position: "relative",
+                  backgroundColor: "rgba(13, 10, 38, 0.95)",
                   border: "1px solid rgba(159, 142, 244, 0.22)",
                   borderRadius: "16px",
-                  padding: "36px 32px",
+                  padding: "clamp(22px, 4vw, 36px) clamp(16px, 4vw, 32px)",
                   maxWidth: "600px",
                   margin: "0 auto",
                   textAlign: "left",
@@ -247,128 +400,154 @@ export default function WormholeCta() {
                 }}
               >
                 <div className="form-row-2col">
-                  <div>
-                    <label style={{ display: "block", fontSize: "11px", fontFamily: "var(--font-sans)", fontWeight: 700, letterSpacing: "0.04em", color: "var(--brand-light)", marginBottom: "8px" }}>
-                      YOUR NAME *
+                  <div style={{ minWidth: 0 }}>
+                    <label htmlFor={`${uid}-name`} style={labelStyle}>
+                      Your name *
                     </label>
                     <input
+                      id={`${uid}-name`}
                       type="text"
                       required
+                      maxLength={80}
+                      autoComplete="name"
                       value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      onChange={(e) => updateField("name", e.target.value)}
+                      aria-invalid={fieldError === "name"}
+                      aria-describedby={describedBy("name")}
                       placeholder="e.g. Rajesh Sharma"
-                      style={{
-                        width: "100%",
-                        backgroundColor: "#080617",
-                        border: "1px solid rgba(159, 142, 244, 0.18)",
-                        borderRadius: "10px",
-                        padding: "12px 16px",
-                        color: "#fff",
-                        fontSize: "14px",
-                        fontFamily: "var(--font-sans)",
-                        outline: "none",
-                      }}
+                      style={fieldStyle}
                     />
+                    {fieldErrorText("name")}
                   </div>
 
-                  <div>
-                    <label style={{ display: "block", fontSize: "11px", fontFamily: "var(--font-sans)", fontWeight: 700, letterSpacing: "0.04em", color: "var(--brand-light)", marginBottom: "8px" }}>
-                      COMPANY NAME
+                  <div style={{ minWidth: 0 }}>
+                    <label htmlFor={`${uid}-company`} style={labelStyle}>
+                      Company name
                     </label>
                     <input
+                      id={`${uid}-company`}
                       type="text"
+                      maxLength={120}
+                      autoComplete="organization"
                       value={formData.company}
-                      onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                      onChange={(e) => updateField("company", e.target.value)}
                       placeholder="e.g. Apex Industries"
-                      style={{
-                        width: "100%",
-                        backgroundColor: "#080617",
-                        border: "1px solid rgba(159, 142, 244, 0.18)",
-                        borderRadius: "10px",
-                        padding: "12px 16px",
-                        color: "#fff",
-                        fontSize: "14px",
-                        fontFamily: "var(--font-sans)",
-                        outline: "none",
-                      }}
+                      style={fieldStyle}
                     />
                   </div>
                 </div>
 
                 <div className="form-row-2col" style={{ marginBottom: "24px" }}>
-                  <div>
-                    <label style={{ display: "block", fontSize: "11px", fontFamily: "var(--font-sans)", fontWeight: 700, letterSpacing: "0.04em", color: "var(--brand-light)", marginBottom: "8px" }}>
-                      PHONE / WHATSAPP *
+                  <div style={{ minWidth: 0 }}>
+                    <label htmlFor={`${uid}-phone`} style={labelStyle}>
+                      Phone or WhatsApp *
                     </label>
                     <input
+                      id={`${uid}-phone`}
                       type="tel"
                       required
+                      maxLength={24}
+                      autoComplete="tel"
+                      inputMode="tel"
                       value={formData.phone}
-                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                      onChange={(e) => updateField("phone", e.target.value)}
+                      aria-invalid={fieldError === "phone"}
+                      aria-describedby={describedBy("phone")}
                       placeholder="+91 98765 43210"
-                      style={{
-                        width: "100%",
-                        backgroundColor: "#080617",
-                        border: "1px solid rgba(159, 142, 244, 0.18)",
-                        borderRadius: "10px",
-                        padding: "12px 16px",
-                        color: "#fff",
-                        fontSize: "14px",
-                        fontFamily: "var(--font-sans)",
-                        outline: "none",
-                      }}
+                      style={fieldStyle}
                     />
+                    {fieldErrorText("phone")}
                   </div>
 
-                  <div>
-                    <label style={{ display: "block", fontSize: "11px", fontFamily: "var(--font-sans)", fontWeight: 700, letterSpacing: "0.04em", color: "var(--brand-light)", marginBottom: "8px" }}>
-                      CURRENT PRIMARY SOFTWARE
+                  <div style={{ minWidth: 0 }}>
+                    <label htmlFor={`${uid}-software`} style={labelStyle}>
+                      Accounting software you use
                     </label>
                     <select
+                      id={`${uid}-software`}
                       value={formData.software}
-                      onChange={(e) => setFormData({ ...formData, software: e.target.value })}
-                      style={{
-                        width: "100%",
-                        backgroundColor: "#080617",
-                        border: "1px solid rgba(159, 142, 244, 0.18)",
-                        borderRadius: "10px",
-                        padding: "12px 16px",
-                        color: "#fff",
-                        fontSize: "14px",
-                        fontFamily: "var(--font-sans)",
-                        outline: "none",
-                      }}
+                      onChange={(e) => updateField("software", e.target.value as SoftwareValue)}
+                      style={fieldStyle}
                     >
-                      <option value="Tally Prime">Tally Prime / ERP 9</option>
-                      <option value="Spreadsheets">Spreadsheets (Excel / Google Sheets)</option>
-                      <option value="Custom ERP">Custom / Legacy ERP</option>
-                      <option value="Other">Other Accounting Software</option>
+                      {SOFTWARE_OPTIONS.map((option) => (
+                        <option key={option.value} value={option.value}>
+                          {option.label}
+                        </option>
+                      ))}
                     </select>
                   </div>
+                </div>
+
+                {/* Hidden from people and screen readers; bots fill it in and are quietly ignored */}
+                <div
+                  aria-hidden="true"
+                  style={{
+                    position: "absolute",
+                    width: "1px",
+                    height: "1px",
+                    overflow: "hidden",
+                    clipPath: "inset(50%)",
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  <label htmlFor={`${uid}-ref`}>Leave this field empty</label>
+                  <input ref={honeypotRef} id={`${uid}-ref`} name="contact_ref" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
                 </div>
 
                 <button
                   type="submit"
                   className="btn-primary"
+                  disabled={busy}
                   style={{
                     width: "100%",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    gap: "8px",
+                    minHeight: "48px",
                     padding: "14px",
-                    fontSize: "14px",
+                    fontSize: "15px",
                     fontWeight: 600,
                     borderRadius: "10px",
+                    opacity: busy ? 0.75 : 1,
+                    cursor: busy ? "wait" : "pointer",
                   }}
                 >
-                  Schedule Strategy Consultation
-                  <ArrowRight size={16} />
+                  {busy ? "Sending…" : "Book a demo"}
                 </button>
 
-                <div style={{ marginTop: "16px", textAlign: "center", fontSize: "12px", color: "var(--text-gray-400)", fontFamily: "var(--font-sans)" }}>
-                  ✓ Confidential • No ERP Replacement • 48-Hour Rapid Rollout
-                </div>
+                {problem && (
+                  <div
+                    role="alert"
+                    style={{
+                      marginTop: "16px",
+                      padding: "14px 16px",
+                      borderRadius: "10px",
+                      border: "1px solid rgba(255, 120, 140, 0.35)",
+                      backgroundColor: "rgba(60, 12, 28, 0.55)",
+                      color: "#ffd6dd",
+                      fontSize: "14px",
+                      lineHeight: 1.55,
+                    }}
+                  >
+                    <p style={{ margin: 0, fontWeight: 600 }}>{problem}</p>
+                    <p style={{ margin: "6px 0 0" }}>
+                      You can also call{" "}
+                      <a href={CONTACT_PHONE_TEL} style={linkStyle}>
+                        {CONTACT_PHONE_DISPLAY}
+                      </a>
+                      .
+                    </p>
+                  </div>
+                )}
+
+                <p
+                  style={{
+                    margin: "14px 0 0",
+                    fontSize: "13px",
+                    lineHeight: 1.5,
+                    color: "var(--text-gray-300)",
+                    textAlign: "center",
+                  }}
+                >
+                  We use these details only to contact you about your demo.
+                </p>
               </form>
             )}
           </ScaleUpWhenVisible>
