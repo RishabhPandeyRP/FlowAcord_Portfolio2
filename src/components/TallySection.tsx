@@ -1,138 +1,89 @@
 "use client";
 
 import React from "react";
-import { CheckCircle2, RefreshCw, Database, MessageSquare, ShieldCheck } from "lucide-react";
-import { FadeInWhenVisible, StaggerContainer, StaggerItem } from "./MotionWrappers";
+import { FadeInWhenVisible } from "./MotionWrappers";
+
+// A real sequence: what happens when a business on Tally starts using FlowBiz.
+const steps = [
+  {
+    title: "Install the connector",
+    desc: "The free FlowBiz connector goes on the computer where Tally is open.",
+  },
+  {
+    title: "Your books come online",
+    desc: "Ledgers, stock items and vouchers sync in the background while your team keeps working in Tally.",
+  },
+  {
+    title: "Record entries anywhere",
+    desc: "Sales, receipts and payments you add on the web or your phone are posted into Tally and checked, usually in about 3 seconds.",
+  },
+];
 
 export default function TallySection() {
   return (
     <section id="tally" style={{ padding: "100px 0", borderBottom: "1px solid var(--border-subtle)" }}>
       <div className="site-wrapper">
-        {/* Header */}
-        <FadeInWhenVisible amount={0.25} style={{ textAlign: "center", marginBottom: "64px" }}>
-          <div className="tag-badge tag-badge-center">
-            <span>03</span>
-            <span style={{ opacity: 0.5 }}>—</span>
-            <span>TALLY COMPATIBILITY</span>
-          </div>
-          <h2 className="section-title section-title-center">
-            Keep Tally.<br />
-            Keep what works.
-          </h2>
+        <FadeInWhenVisible amount={0.25} style={{ textAlign: "center", marginBottom: "clamp(36px, 6vw, 56px)" }}>
+          <h2 className="section-title section-title-center">Keep working in Tally</h2>
           <p className="section-subtitle section-subtitle-center" style={{ marginTop: "16px" }}>
-            You do not need to replace Tally or retrain your accounts team. Flowacord integrates
-            with supported Tally systems, unlocking live financial data for sales, operations, and leadership.
+            You don&apos;t switch software. FlowBiz connects to the Tally you already use and shows the
+            same books on the web and on your phone.
           </p>
         </FadeInWhenVisible>
 
-        {/* 3 Pillar Cards */}
-        <StaggerContainer
-          staggerDelay={0.15}
-          amount={0.2}
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-            gap: "28px",
-            marginBottom: "48px",
-          }}
-        >
-          {[
-            {
-              tag: "01 — ZERO MIGRATION",
-              title: "Your accountants never change",
-              desc: "Continue using established Tally vouchers, GST filing routines, and CA workflows. No expensive retraining or data migration hazards.",
-              icon: Database,
-            },
-            {
-              tag: "02 — AUTOMATED RECEIVABLES",
-              title: "WhatsApp payment reminders",
-              desc: "Automatically trigger polite WhatsApp payment follow-ups with attached ledger invoices and instant dynamic UPI payment links.",
-              icon: MessageSquare,
-            },
-            {
-              tag: "03 — TWO-WAY SALES SYNC",
-              title: "Instant Tally voucher creation",
-              desc: "Orders approved by managers in FlowBiz automatically post directly as sales orders or vouchers in Tally, eliminating manual re-entry.",
-              icon: RefreshCw,
-            },
-          ].map((item, idx) => {
-            const Icon = item.icon;
-            return (
-              <StaggerItem key={idx}>
-                <div
-                  className="enterprise-card"
+        <FadeInWhenVisible amount={0.2}>
+          <ol
+            role="list"
+            style={{
+              listStyle: "none",
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(210px, 100%), 1fr))",
+              gap: "20px",
+              marginBottom: "24px",
+            }}
+          >
+            {steps.map((step, idx) => (
+              <li
+                key={step.title}
+                className="enterprise-card"
+                style={{
+                  minWidth: 0,
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "12px",
+                  padding: "28px 24px",
+                }}
+              >
+                <span
+                  aria-hidden="true"
                   style={{
-                    padding: "32px 26px",
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "space-between",
-                    gap: "18px",
-                    height: "100%",
-                    borderRadius: "14px",
+                    width: "32px",
+                    height: "32px",
+                    borderRadius: "50%",
+                    flexShrink: 0,
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    backgroundColor: "rgba(113, 102, 243, 0.15)",
+                    border: "1px solid var(--brand-border-active)",
+                    color: "var(--brand-light)",
+                    fontSize: "14px",
+                    fontWeight: 700,
                   }}
                 >
-                  <div>
-                    <div
-                      style={{
-                        display: "flex",
-                        justifyContent: "space-between",
-                        alignItems: "center",
-                        marginBottom: "16px",
-                      }}
-                    >
-                      <span
-                        style={{
-                          fontFamily: "var(--font-sans)",
-                          fontSize: "11px",
-                          fontWeight: 600,
-                          color: "var(--brand-secondary)",
-                          letterSpacing: "0.06em",
-                        }}
-                      >
-                        {item.tag}
-                      </span>
-                      <div
-                        style={{
-                          width: "42px",
-                          height: "42px",
-                          borderRadius: "12px",
-                          backgroundColor: "rgba(113, 102, 243, 0.15)",
-                          border: "1px solid rgba(206, 180, 245, 0.3)",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          color: "var(--brand-light)",
-                          boxShadow: "0 4px 14px rgba(113, 102, 243, 0.2)",
-                        }}
-                      >
-                        <Icon size={20} strokeWidth={2.2} />
-                      </div>
-                    </div>
+                  {idx + 1}
+                </span>
+                <h3 style={{ fontSize: "19px", fontWeight: 700, lineHeight: 1.3, color: "var(--text-white)" }}>
+                  {step.title}
+                </h3>
+                <p style={{ fontSize: "14px", lineHeight: 1.65, color: "var(--text-gray-300)" }}>{step.desc}</p>
+              </li>
+            ))}
+          </ol>
 
-                    <h3 style={{ fontSize: "19px", fontWeight: 700, color: "var(--text-white)", marginBottom: "10px" }}>
-                      {item.title}
-                    </h3>
-
-                    <p style={{ fontSize: "14px", lineHeight: "1.65", color: "var(--text-gray-300)" }}>
-                      {item.desc}
-                    </p>
-                  </div>
-
-                  <div style={{ display: "flex", alignItems: "center", gap: "8px", color: "var(--brand-light)", fontSize: "12px", fontFamily: "var(--font-sans)" }}>
-                    <CheckCircle2 size={16} strokeWidth={2.2} color="var(--accent-green)" />
-                    <span>Verified Tally Prime Integration</span>
-                  </div>
-                </div>
-              </StaggerItem>
-            );
-          })}
-        </StaggerContainer>
-
-        {/* Tally Assurance Banner */}
-        <FadeInWhenVisible delay={0.2} amount={0.2}>
           <div
             style={{
-              padding: "24px 32px",
+              padding: "clamp(18px, 3vw, 24px) clamp(16px, 3vw, 32px)",
               backgroundColor: "var(--bg-card-subtle)",
               borderRadius: "14px",
               border: "1px solid rgba(159, 142, 244, 0.16)",
@@ -140,28 +91,18 @@ export default function TallySection() {
               flexWrap: "wrap",
               alignItems: "center",
               justifyContent: "space-between",
-              gap: "20px",
+              gap: "16px 24px",
             }}
           >
-            <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
-              <ShieldCheck size={22} color="var(--accent-green)" strokeWidth={2.2} style={{ flexShrink: 0 }} />
-              <div style={{ fontSize: "14px", color: "var(--text-white)" }}>
-                <strong>Strict Data Integrity Guarantee:</strong> Flowacord works through secure, non-destructive APIs. Your core financial ledger is never overwritten.
-              </div>
-            </div>
-
+            <p style={{ flex: "1 1 260px", minWidth: 0, fontSize: "15px", lineHeight: 1.6, color: "var(--text-gray-100)" }}>
+              Works with TallyPrime and Tally.ERP 9. If the Tally computer is off, your books stay online in FlowBiz.
+            </p>
             <a
               href="#contact"
               className="btn-primary"
-              style={{
-                fontSize: "13px",
-                fontWeight: 600,
-                padding: "11px 22px",
-                borderRadius: "9999px",
-                whiteSpace: "nowrap",
-              }}
+              style={{ minHeight: "44px", padding: "12px 24px", borderRadius: "9999px", fontSize: "14px" }}
             >
-              Schedule a Tally Sync Demo →
+              Book a demo
             </a>
           </div>
         </FadeInWhenVisible>
