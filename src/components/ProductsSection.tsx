@@ -3,25 +3,15 @@
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
-  ArrowLeftRight,
-  ArrowRight,
   ArrowUpRight,
-  BellRing,
   BookOpenCheck,
   CalendarCheck,
   Camera,
-  CheckCheck,
   Cloud,
-  FileSearch,
   MapPin,
   Monitor,
   Route,
-  Scale,
-  ShieldCheck,
-  Sparkles,
-  Store,
   UserCheck,
-  Wallet,
   type LucideIcon,
 } from "lucide-react";
 import { FadeInWhenVisible, StaggerContainer, StaggerItem, customEase } from "./MotionWrappers";
@@ -43,7 +33,7 @@ function useCycle(length: number, ms: number = CYCLE_MS): number {
   return reduceMotion ? 0 : index;
 }
 
-type Feature = { icon: LucideIcon; title: string; text: string };
+type Feature = { title: string; text: string };
 
 type Product = {
   anchor: string;
@@ -125,7 +115,7 @@ function FlowBizPreview() {
                 <span
                   style={{
                     fontFamily: "var(--font-mono)",
-                    fontSize: "10px",
+                    fontSize: "11px",
                     fontWeight: 700,
                     letterSpacing: "0.06em",
                     textTransform: "uppercase",
@@ -215,11 +205,11 @@ function FlowHrmsPreview() {
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" }}>
               <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", color: "var(--brand-light)" }}>
                 <StateIcon size={14} />
-                <span className="product-preview-label" style={{ fontFamily: "var(--font-mono)", fontSize: "10px", fontWeight: 700, letterSpacing: "0.06em" }}>FLOWHRMS</span>
+                <span className="product-preview-label" style={{ fontSize: "11px", fontWeight: 700 }}>FlowHRMS</span>
               </span>
               <span
                 style={{
-                  fontSize: "10px",
+                  fontSize: "11px",
                   fontWeight: 700,
                   letterSpacing: "0.04em",
                   color: "#00FF88",
@@ -258,14 +248,14 @@ const products: Product[] = [
     audience: "For businesses on TallyPrime",
     tagline: "Your Tally books, live on every screen.",
     features: [
-      { icon: ArrowLeftRight, title: "Two-way with Tally", text: "Record sales, receipts and payments anywhere. Each one is posted into Tally and checked, usually in about 3 seconds." },
-      { icon: Scale, title: "Reports to the paisa", text: "Trial Balance, P&L and Balance Sheet match Tally exactly, and Check books with Tally proves it." },
-      { icon: BellRing, title: "Reminders that collect", text: "WhatsApp and email reminders on your schedule, from friendly to firm to final, each with a payment link." },
-      { icon: FileSearch, title: "Statements checked on your phone", text: "Share a bank or supplier PDF and see what is missing from your books in minutes." },
-      { icon: Sparkles, title: "AI that acts, safely", text: "Ask by typing or by voice. FlowBiz AI can prepare entries, but a person confirms before anything reaches Tally." },
-      { icon: Store, title: "A customer app on your Tally data", text: "With FlowBiz Connect, a paid add-on, your customers see their own bills and ledger live and order from your price list." },
+      { title: "Two-way with Tally", text: "Record sales, receipts and payments anywhere. Each one is posted into Tally and checked, usually in about 3 seconds." },
+      { title: "Reports to the paisa", text: "Trial Balance, P&L and Balance Sheet match Tally exactly, and Check books with Tally proves it." },
+      { title: "Reminders that collect", text: "WhatsApp and email reminders on your schedule, from friendly to firm to final, each with a payment link." },
+      { title: "Statements checked on your phone", text: "Share a bank or supplier PDF and see what is missing from your books in minutes." },
+      { title: "AI that acts, safely", text: "Ask by typing or by voice. FlowBiz AI can prepare entries, but a person confirms before anything reaches Tally." },
+      { title: "A customer app on your Tally data", text: "With FlowBiz Connect, a paid add-on, your customers see their own bills and ledger live and order from your price list." },
     ],
-    facts: "Web app · Android & iOS apps · Works with TallyPrime & Tally.ERP 9",
+    facts: "Web app, plus Android and iOS apps. Works with TallyPrime and Tally.ERP 9.",
     trialUrl: "https://biz.flowacord.com",
     playStoreUrl: PLAY_STORE_LINKS.flowbiz,
     exploreHref: "#flowbiz",
@@ -279,14 +269,14 @@ const products: Product[] = [
     audience: "For office and field teams",
     tagline: "Know who worked, what got done and what it means for pay.",
     features: [
-      { icon: MapPin, title: "No hardware needed", text: "Staff check in from their phone inside each location's map area. It replaces punch machines and paper registers." },
-      { icon: ShieldCheck, title: "Outside the area, honestly", text: "Away from the office? Staff give a reason first and the manager approves. Nothing is silently accepted or lost." },
-      { icon: CheckCheck, title: "Approvals in one tap", text: "Leave, check-ins, trips, overtime, expenses and task proof wait in one list on the phone." },
-      { icon: Route, title: "Field visits in three taps", text: "Going out, Reached a place, Back at office. Road distance and travel allowance are worked out for you." },
-      { icon: Camera, title: "Tasks with proof", text: "A task can require a photo taken in the app before it is marked done, so done means done." },
-      { icon: Wallet, title: "Payroll from real attendance", text: "Payable days come from approved attendance and leave. The run locks once approved, after an accountant sign-off." },
+      { title: "No hardware needed", text: "Staff check in from their phone inside each location's map area. It replaces punch machines and paper registers." },
+      { title: "Outside the area, honestly", text: "Away from the office? Staff give a reason first and the manager approves. Nothing is silently accepted or lost." },
+      { title: "Approvals in one tap", text: "Leave, check-ins, trips, overtime, expenses and task proof wait in one list on the phone." },
+      { title: "Field visits in three taps", text: "Going out, Reached a place, Back at office. Road distance and travel allowance are worked out for you." },
+      { title: "Tasks with proof", text: "A task can require a photo taken in the app before it is marked done, so done means done." },
+      { title: "Payroll from real attendance", text: "Payable days come from approved attendance and leave. The run locks once approved, after an accountant sign-off." },
     ],
-    facts: "Web app · Android & iOS apps · Check-ins work offline",
+    facts: "Web app, plus Android and iOS apps. Check-ins work offline.",
     trialUrl: "https://hrms.flowacord.com",
     playStoreUrl: PLAY_STORE_LINKS.flowhrms,
     exploreHref: "#flowhrms",
@@ -327,7 +317,7 @@ function ProductCard({ product }: { product: Product }) {
             Flow<span style={{ color: "var(--brand-light)" }}>{product.nameAccent}</span>
           </h3>
         </div>
-        <span className="tag-badge" style={{ marginBottom: 0, fontSize: "10px" }}>
+        <span className="tag-badge" style={{ marginBottom: 0 }}>
           {product.audience}
         </span>
       </div>
@@ -340,46 +330,16 @@ function ProductCard({ product }: { product: Product }) {
       <Preview />
 
       {/* Differentiators */}
-      <div
-        style={{
-          fontFamily: "var(--font-mono)",
-          fontSize: "11px",
-          fontWeight: 700,
-          color: "var(--brand-light)",
-          letterSpacing: "0.06em",
-          margin: "28px 0 16px",
-        }}
-      >
-        WHAT MAKES IT DIFFERENT
-      </div>
+      <h4 style={{ fontSize: "13px", fontWeight: 600, color: "var(--brand-light)", margin: "28px 0 16px" }}>
+        What makes it different
+      </h4>
       <div className="product-features-grid">
-        {product.features.map((feature) => {
-          const Icon = feature.icon;
-          return (
-            <div key={feature.title} style={{ display: "flex", gap: "12px", alignItems: "flex-start" }}>
-              <div
-                style={{
-                  width: "30px",
-                  height: "30px",
-                  borderRadius: "9px",
-                  backgroundColor: "#16133B",
-                  border: "1px solid rgba(159, 142, 244, 0.18)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  color: "var(--brand-light)",
-                  flexShrink: 0,
-                }}
-              >
-                <Icon size={15} />
-              </div>
-              <div>
-                <div style={{ fontSize: "14px", fontWeight: 700, color: "var(--text-white)", marginBottom: "4px" }}>{feature.title}</div>
-                <div style={{ fontSize: "13px", lineHeight: 1.55, color: "var(--text-gray-300)" }}>{feature.text}</div>
-              </div>
-            </div>
-          );
-        })}
+        {product.features.map((feature) => (
+          <div key={feature.title} style={{ minWidth: 0, paddingLeft: "14px", borderLeft: "2px solid rgba(159, 142, 244, 0.28)" }}>
+            <div style={{ fontSize: "14.5px", fontWeight: 700, color: "var(--text-white)", marginBottom: "4px" }}>{feature.title}</div>
+            <div style={{ fontSize: "13.5px", lineHeight: 1.55, color: "var(--text-gray-300)" }}>{feature.text}</div>
+          </div>
+        ))}
       </div>
 
       {/* Footer */}
@@ -396,7 +356,7 @@ function ProductCard({ product }: { product: Product }) {
             marginBottom: "18px",
           }}
         >
-          <span style={{ fontFamily: "var(--font-mono)", fontSize: "11px", color: "var(--text-gray-400)", letterSpacing: "0.04em", flex: "1 1 220px" }}>
+          <span style={{ fontSize: "12.5px", lineHeight: 1.5, color: "var(--text-gray-400)", flex: "1 1 220px" }}>
             {product.facts}
           </span>
           <GooglePlayButton product={`Flow${product.nameAccent}`} href={product.playStoreUrl} />
@@ -418,7 +378,6 @@ function ProductCard({ product }: { product: Product }) {
             style={{ padding: "12px 22px", borderRadius: "9999px", fontSize: "14px" }}
           >
             Explore Flow{product.nameAccent}
-            <ArrowRight size={15} />
           </a>
         </div>
       </div>
@@ -431,12 +390,8 @@ export default function ProductsSection() {
     <section id="products" style={{ padding: "100px 0", borderBottom: "1px solid var(--border-subtle)", position: "relative" }}>
       <div className="site-wrapper">
         <FadeInWhenVisible amount={0.25} style={{ textAlign: "center", marginBottom: "56px" }}>
-          <div className="tag-badge tag-badge-center">
-            <span className="status-dot-green" />
-            OUR PRODUCTS
-          </div>
           <h2 className="section-title section-title-center">
-            Two products. One <span style={{ color: "var(--brand-light)", fontStyle: "italic" }}>aligned</span> business.
+            Two products. One aligned business.
           </h2>
           <p className="section-subtitle section-subtitle-center" style={{ marginTop: "16px" }}>
             FlowBiz puts your Tally books on every screen. FlowHRMS runs your team on facts, not
@@ -451,11 +406,6 @@ export default function ProductsSection() {
             </StaggerItem>
           ))}
         </StaggerContainer>
-
-        <p style={{ marginTop: "28px", textAlign: "center", fontSize: "11px", lineHeight: 1.6, color: "var(--text-gray-500)", maxWidth: "760px", marginLeft: "auto", marginRight: "auto" }}>
-          FlowBiz is an independent product and is not made by or affiliated with Tally Solutions.
-          Tally, TallyPrime and Tally.ERP 9 are trademarks of their respective owner.
-        </p>
       </div>
     </section>
   );

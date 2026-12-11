@@ -112,7 +112,6 @@ html {
   color: var(--text-white);
   font-family: var(--font-sans);
   color-scheme: dark;
-  scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -262,15 +261,14 @@ input {
 /* Brand Tag Badge - Modern Enterprise Pill */
 .tag-badge {
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.01em;
   color: var(--brand-light);
   background: rgba(113, 102, 243, 0.12);
   border: 1px solid rgba(159, 142, 244, 0.24);
   border-radius: 9999px;
   padding: 5px 14px;
-  text-transform: uppercase;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -348,7 +346,9 @@ input {
   border-radius: 14px;
   padding: 28px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
-  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  max-width: 100%;
+  min-width: 0;
+  transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .enterprise-card:hover,
@@ -365,75 +365,6 @@ input {
 .bracket-bl,
 .bracket-br {
   display: none !important;
-}
-
-/* ==========================================
-   Infinite Marquee Feature Ticker Strip
-   ========================================== */
-.infinite-ticker-wrapper {
-  width: 100%;
-  overflow: hidden;
-  position: relative;
-  z-index: 10;
-  background-color: #070614;
-  border-top: 1px solid rgba(206, 180, 245, 0.25);
-  border-bottom: 1px solid var(--border-dark);
-  opacity: 1 !important;
-}
-
-.infinite-ticker-inner {
-  display: flex;
-  width: max-content;
-  user-select: none;
-  opacity: 1 !important;
-}
-
-.infinite-ticker-track {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  animation: infinite-ticker-scroll 24s linear infinite;
-  opacity: 1 !important;
-  will-change: transform;
-}
-
-.infinite-ticker-wrapper:hover .infinite-ticker-track {
-  animation-play-state: paused;
-}
-
-@keyframes infinite-ticker-scroll {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-100%);
-  }
-}
-
-.infinite-ticker-item {
-  padding: 16px 28px;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  border-right: 1px solid var(--border-dark);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  white-space: nowrap;
-  flex-shrink: 0;
-  opacity: 1 !important;
-}
-
-.infinite-ticker-num {
-  color: var(--brand-secondary) !important;
-  font-weight: 700;
-  opacity: 1 !important;
-}
-
-.infinite-ticker-label {
-  font-weight: 600;
-  color: #FFFFFF !important;
-  opacity: 1 !important;
 }
 
 /* "Get it on Google Play" button */
@@ -468,9 +399,9 @@ input {
 
 .play-store-kicker {
   display: block;
-  font-size: 9px;
+  font-size: 10.5px;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   color: rgba(245, 245, 245, 0.7);
   margin-bottom: 3px;
 }
@@ -511,19 +442,6 @@ input {
   }
 }
 
-/* Topology Cards Grid Responsive Layout */
-.topology-cards-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-@media (max-width: 520px) {
-  .topology-cards-grid {
-    grid-template-columns: 1fr !important;
-  }
-}
-
 /* Subtle data conduit flow animation for systems visualization */
 @keyframes conduit-flow {
   from { stroke-dashoffset: 24; }
@@ -548,71 +466,6 @@ input {
 /* ==========================================
    Mobile Responsive Utilities & Media Queries
    ========================================== */
-
-/* Navbar responsive helpers */
-.desktop-nav {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-}
-
-.mobile-nav-toggle {
-  display: none;
-  background: rgba(7, 6, 20, 0.4);
-  border: 1px solid rgba(206, 180, 245, 0.3);
-  color: var(--text-white);
-  padding: 8px;
-  border-radius: 8px;
-  align-items: center;
-  justify-content: center;
-}
-
-.desktop-nav-links {
-  gap: 24px;
-}
-
-@media (max-width: 1100px) {
-  .desktop-nav {
-    gap: 20px;
-  }
-  .desktop-nav-links {
-    gap: 18px;
-  }
-}
-
-@media (max-width: 960px) {
-  .desktop-nav {
-    display: none !important;
-  }
-  .mobile-nav-toggle {
-    display: flex !important;
-  }
-}
-
-/* FlowBiz horizontal swipe tabs on mobile */
-.flowbiz-tabs-wrapper {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  margin-bottom: 40px;
-  overflow-x: auto;
-  padding: 4px 10px 12px 10px;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-}
-
-.flowbiz-tabs-wrapper::-webkit-scrollbar {
-  display: none;
-}
-
-@media (max-width: 860px) {
-  .flowbiz-tabs-wrapper {
-    justify-content: flex-start;
-  }
-  .flowbiz-tabs-wrapper button {
-    flex-shrink: 0;
-  }
-}
 
 /* Control Freaks / Executive MIS Dashboard responsive layout */
 .control-freaks-layout {
@@ -645,7 +498,7 @@ input {
     order: 2;
     width: 100%;
     display: grid !important;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)) !important;
     gap: 20px !important;
   }
 
@@ -653,7 +506,7 @@ input {
     order: 3;
     width: 100%;
     display: grid !important;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)) !important;
     gap: 20px !important;
   }
 }
@@ -673,18 +526,7 @@ input {
   }
 }
 
-/* Mobile full-width CTA buttons */
 @media (max-width: 640px) {
-  .hero-cta-group {
-    flex-direction: column;
-    width: 100%;
-  }
-
-  .hero-cta-group a {
-    width: 100%;
-    justify-content: center;
-  }
-
   .tech-bracket-box {
     padding: 20px 16px;
   }
@@ -842,46 +684,6 @@ input {
   100% { transform: translate(-50%, -50%) scale(2.2); opacity: 0; }
 }
 
-/* Hero: product dock under the CTA buttons */
-.hero-product-dock {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  max-width: 660px;
-  margin-top: 32px;
-}
-
-.hero-product-card {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 14px 16px;
-  border-radius: 16px;
-  background: rgba(7, 6, 20, 0.45);
-  border: 1px solid rgba(206, 180, 245, 0.22);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s ease;
-}
-
-.hero-product-card:hover {
-  border-color: rgba(206, 180, 245, 0.55);
-  background: rgba(113, 102, 243, 0.16);
-  transform: translateY(-2px);
-}
-
-.hero-product-card:hover .hero-product-arrow {
-  transform: translateX(3px);
-  color: #FFFFFF;
-}
-
-.hero-product-arrow {
-  margin-left: auto;
-  flex-shrink: 0;
-  color: var(--brand-light);
-  transition: transform 0.3s ease, color 0.3s ease;
-}
-
 .product-sync-icon {
   width: 34px;
   height: 34px;
@@ -911,12 +713,6 @@ input {
 @media (min-width: 901px) and (max-width: 1100px) {
   .product-sync-sub {
     display: none;
-  }
-}
-
-@media (max-width: 640px) {
-  .hero-product-dock {
-    grid-template-columns: 1fr;
   }
 }
 
@@ -972,4 +768,917 @@ input {
   .product-preview-ring {
     display: none;
   }
+}
+
+/* ==========================================
+   Hero
+   ========================================== */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: #f5f5f5;
+  background: linear-gradient(135deg, #7166f3 0%, #7d72f7 50%, #6357ec 100%);
+  box-shadow: 0 10px 40px rgba(113, 102, 243, 0.18);
+}
+
+/* Background: motion video + colour wash (same as before), plus a soft centre shade */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-bg-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: translate(-50%, -50%);
+  opacity: 0.65;
+}
+
+/* Even wash over the whole video now that the content is centered: the same depth on the left and
+   right, a little darker at the top behind the nav, with mirrored edge shading to frame the center */
+.hero-bg-wash {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(7, 6, 20, 0.42) 0%, rgba(7, 6, 20, 0) 24%, rgba(7, 6, 20, 0) 76%, rgba(7, 6, 20, 0.42) 100%),
+    linear-gradient(180deg, rgba(7, 6, 20, 0.8) 0%, rgba(12, 10, 34, 0.62) 40%, rgba(18, 15, 48, 0.58) 100%);
+}
+
+.hero-bg-focus {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 42%, rgba(7, 6, 20, 0.55) 0%, rgba(7, 6, 20, 0.18) 55%, transparent 80%),
+    radial-gradient(ellipse 46% 30% at 50% 82%, rgba(113, 102, 243, 0.2) 0%, transparent 70%);
+}
+
+.hero-bg-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 140px;
+  background: linear-gradient(to top, #070614, transparent);
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 22px clamp(16px, 4vw, 56px) 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Navbar */
+.hero-nav {
+  position: relative;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+}
+
+.hero-nav-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 44px;
+  border-radius: 8px;
+}
+
+.hero-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.hero-nav-actions {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-item {
+  position: relative;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 13px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(245, 245, 245, 0.78);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link[aria-expanded="true"] {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.nav-chevron {
+  opacity: 0.65;
+  transition: transform 0.2s ease;
+}
+
+.nav-link[aria-expanded="true"] .nav-chevron {
+  transform: rotate(180deg);
+}
+
+.nav-cta {
+  margin-left: 6px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.hero-nav-logo:focus-visible,
+.nav-link:focus-visible,
+.nav-menu-item:focus-visible,
+.mobile-nav-toggle:focus-visible,
+.hero-pcard:focus-visible {
+  outline: 2px solid var(--brand-light);
+  outline-offset: 2px;
+}
+
+/* Dropdown menus. The top padding is an invisible bridge so the pointer can travel from the link to the panel. */
+.nav-menu {
+  position: absolute;
+  top: 100%;
+  z-index: 40;
+  padding-top: 12px;
+}
+
+.nav-menu--center {
+  left: 50%;
+}
+
+.nav-menu--end {
+  right: 0;
+}
+
+.nav-menu-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  border-radius: 16px;
+  background: #0e0c22;
+  border: 1px solid rgba(206, 180, 245, 0.14);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.nav-menu-panel--products {
+  width: 340px;
+}
+
+.nav-menu-panel--list {
+  width: 270px;
+}
+
+.nav-menu-panel--signin {
+  width: 250px;
+}
+
+.nav-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: rgba(245, 245, 245, 0.86);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-menu-item:hover {
+  background: rgba(113, 102, 243, 0.14);
+  color: #ffffff;
+}
+
+.nav-menu-item--quiet {
+  justify-content: space-between;
+  font-size: 13px;
+  color: rgba(206, 180, 245, 0.9);
+}
+
+.nav-menu-title {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #f5f5f5;
+}
+
+.nav-menu-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  font-weight: 400;
+  color: rgba(245, 245, 245, 0.58);
+}
+
+.nav-menu-external {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: rgba(206, 180, 245, 0.7);
+}
+
+.nav-menu-sep {
+  height: 1px;
+  margin: 6px 10px;
+  background: rgba(206, 180, 245, 0.1);
+}
+
+/* Product icon tile and name, shared by the navbar and the hero cards */
+.product-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 11px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #7166f3 0%, #9f8ef4 60%, #ceb4f5 100%);
+  box-shadow: 0 6px 18px rgba(113, 102, 243, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.product-name-accent {
+  color: var(--brand-light);
+}
+
+/* Mobile menu */
+.mobile-nav-toggle {
+  display: none;
+  justify-self: end;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(13, 11, 32, 0.55);
+  border: 1px solid rgba(206, 180, 245, 0.22);
+  color: var(--text-white);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  cursor: pointer;
+}
+
+.mobile-menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: calc(100svh - 96px);
+  overflow-y: auto;
+  padding: 12px;
+  border-radius: 18px;
+  background: #0d0b20;
+  border: 1px solid rgba(206, 180, 245, 0.16);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+.mobile-menu-label {
+  padding: 8px 8px 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(245, 245, 245, 0.5);
+}
+
+.mobile-menu-product {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 8px;
+  border-radius: 12px;
+}
+
+.mobile-menu-product:active,
+.mobile-menu-links a:active {
+  background: rgba(113, 102, 243, 0.14);
+}
+
+.mobile-menu-links {
+  display: flex;
+  flex-direction: column;
+  margin: 6px 0;
+  padding: 6px 0;
+  border-top: 1px solid rgba(206, 180, 245, 0.1);
+  border-bottom: 1px solid rgba(206, 180, 245, 0.1);
+}
+
+.mobile-menu-links a {
+  padding: 12px 8px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  color: rgba(245, 245, 245, 0.88);
+}
+
+.mobile-menu-signin {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 2px 4px 4px;
+}
+
+.mobile-menu-signin a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(206, 180, 245, 0.16);
+}
+
+.mobile-menu-cta {
+  margin: 10px 4px 2px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  font-size: 15px;
+}
+
+@media (max-width: 1060px) {
+  .hero-nav {
+    gap: 16px;
+  }
+
+  .nav-link {
+    padding: 8px 10px;
+  }
+}
+
+@media (max-width: 960px) {
+  .hero-nav {
+    grid-template-columns: 1fr auto;
+  }
+
+  .hero-nav-links,
+  .hero-nav-actions {
+    display: none;
+  }
+
+  .mobile-nav-toggle {
+    display: inline-flex;
+  }
+}
+
+@media (min-width: 961px) {
+  .mobile-menu {
+    display: none;
+  }
+}
+
+/* Centred hero content */
+.hero-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: clamp(24px, 4vh, 72px) 0 clamp(28px, 4.5vh, 72px);
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: clamp(18px, 3vh, 28px);
+  padding: 6px 14px 6px 11px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: rgba(245, 245, 245, 0.82);
+  background: rgba(13, 11, 32, 0.5);
+  border: 1px solid rgba(206, 180, 245, 0.18);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.hero-badge-dot {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--accent-green);
+  box-shadow: 0 0 10px var(--accent-green);
+}
+
+.hero-badge-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 255, 136, 0.5);
+  animation: hero-dot-ping 2.4s ease-out infinite;
+}
+
+@keyframes hero-dot-ping {
+  0% { transform: scale(0.5); opacity: 1; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+.hero-title {
+  margin-bottom: clamp(16px, 2.4vh, 22px);
+  font-size: clamp(34px, min(4vw, 6.8vh), 58px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: #f5f5f5;
+}
+
+.hero-title-accent {
+  display: inline-block;
+  padding-right: 0.08em;
+  font-style: italic;
+  background: linear-gradient(100deg, #e4d6fb 0%, #ceb4f5 38%, #9f8ef4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-subtitle {
+  max-width: 600px;
+  text-wrap: balance;
+  margin: 0 auto clamp(26px, 4.2vh, 36px);
+  font-size: clamp(15px, 1.1vw, 16.5px);
+  font-weight: 400;
+  line-height: 1.65;
+  color: rgba(245, 245, 245, 0.68);
+}
+
+.hero-ctas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: clamp(36px, 6.5vh, 64px);
+}
+
+.hero-cta {
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+/* Product cards: the hero's flagship moment. Each card has a lit border with a beam of light
+   travelling round it, a violet glow underneath, and a spotlight that follows the pointer. */
+@property --beam-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --card-fill {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: rgba(22, 19, 54, 0.94);
+}
+
+.hero-products {
+  width: 100%;
+  max-width: 760px;
+}
+
+.hero-products-label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: rgba(245, 245, 245, 0.55);
+}
+
+.hero-products-label::before,
+.hero-products-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(206, 180, 245, 0.3));
+}
+
+.hero-products-label::after {
+  background: linear-gradient(270deg, transparent, rgba(206, 180, 245, 0.3));
+}
+
+.hero-dock {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+}
+
+.hero-pcard {
+  --x: 50%;
+  --y: 50%;
+  --card-fill: rgba(22, 19, 54, 0.94);
+  --beam-rest: rgba(206, 180, 245, 0.24);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 18px 18px;
+  border-radius: 16px;
+  text-align: left;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0) 50%) padding-box,
+    linear-gradient(var(--card-fill), var(--card-fill)) padding-box,
+    conic-gradient(
+      from var(--beam-angle),
+      var(--beam-rest) 0deg 236deg,
+      rgba(113, 102, 243, 0.85) 290deg,
+      #f4edff 326deg,
+      rgba(159, 142, 244, 0.85) 342deg,
+      var(--beam-rest) 360deg
+    ) border-box;
+  box-shadow:
+    0 26px 50px -18px rgba(113, 102, 243, 0.55),
+    0 18px 40px rgba(4, 3, 14, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  animation: hero-beam 7s linear infinite;
+  transition: --card-fill 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Holds a blurred copy of the beam behind the card, so the light glows past the edge */
+.hero-pcard-frame {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  border-radius: 16px;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-pcard-frame > .hero-pcard {
+  flex: 1;
+}
+
+.hero-pcard-frame::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: 17px;
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 0deg 236deg,
+    rgba(113, 102, 243, 0.9) 290deg,
+    rgba(244, 237, 255, 0.95) 326deg,
+    rgba(159, 142, 244, 0.9) 342deg,
+    transparent 360deg
+  );
+  filter: blur(10px);
+  opacity: 0.6;
+  animation: hero-beam 7s linear infinite;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.hero-pcard-frame:hover {
+  transform: translateY(-3px);
+}
+
+.hero-pcard-frame:hover::before {
+  opacity: 0.9;
+}
+
+/* Offset the second card's beam so the two never move in step */
+.hero-pcard-frame:nth-child(2) > .hero-pcard,
+.hero-pcard-frame:nth-child(2)::before {
+  animation-delay: -3.5s;
+}
+
+@keyframes hero-beam {
+  to { --beam-angle: 360deg; }
+}
+
+/* Border light */
+.hero-pcard::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  background: radial-gradient(240px circle at var(--x) var(--y), rgba(226, 210, 251, 0.9), rgba(159, 142, 244, 0.35) 40%, transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+/* Surface light */
+.hero-pcard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(340px circle at var(--x) var(--y), rgba(113, 102, 243, 0.2), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.hero-dock.is-lit .hero-pcard::before,
+.hero-dock.is-lit .hero-pcard::after {
+  opacity: 1;
+}
+
+.hero-pcard:hover {
+  --card-fill: rgba(31, 27, 76, 0.96);
+  box-shadow:
+    0 32px 64px -18px rgba(113, 102, 243, 0.75),
+    0 20px 44px rgba(4, 3, 14, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+.hero-pcard-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.hero-pcard-name {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #f5f5f5;
+}
+
+.hero-pcard-explore {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  padding: 4px 9px 4px 11px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: rgba(245, 245, 245, 0.75);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(206, 180, 245, 0.14);
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.hero-pcard-explore svg {
+  transition: transform 0.3s ease;
+}
+
+.hero-pcard:hover .hero-pcard-explore {
+  color: #ffffff;
+  background: rgba(113, 102, 243, 0.22);
+  border-color: rgba(206, 180, 245, 0.32);
+}
+
+.hero-pcard:hover .hero-pcard-explore svg {
+  transform: translateX(2px);
+}
+
+.hero-pcard-desc {
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(245, 245, 245, 0.74);
+  text-wrap: pretty;
+}
+
+.hero-pcard-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.hero-chip {
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(206, 180, 245, 0.85);
+  background: rgba(7, 6, 20, 0.45);
+  border: 1px solid rgba(206, 180, 245, 0.12);
+}
+
+/* Feature ticker */
+.hero-ticker {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  border-top: 1px solid rgba(206, 180, 245, 0.12);
+  background: rgba(7, 6, 20, 0.72);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+}
+
+.hero-ticker-inner {
+  display: flex;
+  width: max-content;
+  user-select: none;
+}
+
+.hero-ticker-track {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  animation: hero-ticker 60s linear infinite;
+  will-change: transform;
+}
+
+.hero-ticker:hover .hero-ticker-track {
+  animation-play-state: paused;
+}
+
+.hero-ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  padding: 15px 22px 15px 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(245, 245, 245, 0.58);
+}
+
+.hero-ticker-star {
+  font-size: 10px;
+  color: var(--brand-secondary);
+}
+
+@keyframes hero-ticker {
+  to { transform: translateX(-100%); }
+}
+
+@media (max-width: 760px) {
+  .hero-products {
+    max-width: 460px;
+  }
+
+  .hero-dock {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-inner {
+    padding-top: 16px;
+  }
+
+  .hero-main {
+    padding: 48px 0 44px;
+  }
+
+  .hero-badge {
+    font-size: 12px;
+    padding: 6px 13px 6px 11px;
+  }
+
+  .hero-title {
+    font-size: clamp(30px, 8.8vw, 40px);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+  }
+
+  .hero-subtitle {
+    font-size: 15px;
+  }
+
+  .hero-ctas {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .hero-cta {
+    width: 100%;
+  }
+
+  .hero-pcard {
+    padding: 16px 16px 18px;
+  }
+}
+
+/* Very small phones: let the badge wrap neatly instead of overflowing */
+@media (max-width: 380px) {
+  .hero-badge {
+    font-size: 11.5px;
+    border-radius: 14px;
+    text-wrap: balance;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-ticker-track {
+    animation: none;
+  }
+
+  .hero-badge-dot::after {
+    display: none;
+  }
+
+  /* The beam stops and rests as a lit corner */
+  .hero-pcard,
+  .hero-pcard-frame::before {
+    animation: none;
+  }
+
+  .hero-pcard,
+  .hero-pcard-frame,
+  .hero-pcard-explore svg {
+    transition: none;
+  }
+
+  .hero-pcard-frame:hover {
+    transform: none;
+  }
+}
+
+/* ==========================================
+   Page-wide flow and safety nets
+   ========================================== */
+
+/* Smooth jumps to #anchors, except for visitors who asked for less motion */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Nothing may push the page sideways on a phone; clip keeps position: sticky working */
+main {
+  overflow-x: clip;
+}
+
+/* Keep in-page anchors clear of the top of the screen */
+section[id] {
+  scroll-margin-top: 24px;
+}
+
+/* While the hero is scrolled away, its looping animations rest */
+.hero.is-offscreen .hero-pcard,
+.hero.is-offscreen .hero-pcard-frame::before,
+.hero.is-offscreen .hero-ticker-track {
+  animation-play-state: paused;
 }

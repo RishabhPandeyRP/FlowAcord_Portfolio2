@@ -1,10 +1,76 @@
 "use client";
 
 import React, { useEffect, useState, useRef } from "react";
-import { motion, AnimatePresence, useInView, Variant } from "framer-motion";
+import { motion, MotionConfig, useInView } from "framer-motion";
 
 // Standard high-end easing curve for smooth premium UI movement
 export const customEase: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
+/*
+ * Scroll reveals are short and start as soon as an element's top edge is a little way into the
+ * screen, whatever its height. Long, late reveals made fast scrolling show empty space, and
+ * sideways offsets pushed content past the edge on phones, so every reveal is a small vertical lift.
+ * The `amount` props are kept for existing callers but no longer delay the reveal.
+ *
+ * Reveals are driven by one shared, frame-throttled scroll check rather than "is it on screen right
+ * now". Anything whose top has reached the reveal line is shown, including content the visitor has
+ * already scrolled past: a quick flick, an anchor jump or a restored scroll position can never leave
+ * a section blank.
+ */
+const REVEAL_LINE = 0.92; // fraction of the viewport height
+const MAX_DISTANCE = 18;
+const MAX_DURATION = 0.55;
+const MAX_DELAY = 0.2;
+
+const pendingReveals = new Map<Element, () => void>();
+let sweepFrame = 0;
+
+function sweepReveals() {
+  sweepFrame = 0;
+  const line = window.innerHeight * REVEAL_LINE;
+  pendingReveals.forEach((reveal, el) => {
+    if (el.getBoundingClientRect().top < line) {
+      pendingReveals.delete(el);
+      reveal();
+    }
+  });
+  if (pendingReveals.size === 0) {
+    window.removeEventListener("scroll", scheduleSweep);
+    window.removeEventListener("resize", scheduleSweep);
+  }
+}
+
+function scheduleSweep() {
+  if (!sweepFrame) sweepFrame = requestAnimationFrame(sweepReveals);
+}
+
+function watchReveal(el: Element, reveal: () => void): () => void {
+  if (pendingReveals.size === 0) {
+    window.addEventListener("scroll", scheduleSweep, { passive: true });
+    window.addEventListener("resize", scheduleSweep);
+  }
+  pendingReveals.set(el, reveal);
+  scheduleSweep();
+  return () => {
+    pendingReveals.delete(el);
+  };
+}
+
+/** True once the element has reached the reveal line; stays true. */
+function useReveal(ref: React.RefObject<Element | null>): boolean {
+  const [shown, setShown] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    return watchReveal(el, () => setShown(true));
+  }, [ref]);
+  return shown;
+}
+
+/** Honours the visitor's reduced-motion setting for every animation on the page. */
+export function MotionProvider({ children }: { children: React.ReactNode }) {
+  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
+}
 
 interface FadeInProps {
   children: React.ReactNode;
@@ -25,24 +91,20 @@ export function FadeInWhenVisible({
   distance = 30,
   className = "",
   style = {},
-  amount = 0.2,
 }: FadeInProps) {
-  let initialX = 0;
-  let initialY = 0;
-
-  if (direction === "up") initialY = distance;
-  if (direction === "down") initialY = -distance;
-  if (direction === "left") initialX = distance;
-  if (direction === "right") initialX = -distance;
+  const ref = useRef<HTMLDivElement>(null);
+  const shown = useReveal(ref);
+  const lift = Math.min(distance, MAX_DISTANCE);
+  const initialY = direction === "none" ? 0 : direction === "down" ? -lift : lift;
 
   return (
     <motion.div
-      initial={{ opacity: 0, x: initialX, y: initialY }}
-      whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={{ once: true, amount }}
+      ref={ref}
+      initial={{ opacity: 0, y: initialY }}
+      animate={shown ? { opacity: 1, y: 0 } : undefined}
       transition={{
-        duration,
-        delay,
+        duration: Math.min(duration, MAX_DURATION),
+        delay: Math.min(delay, MAX_DELAY),
         ease: customEase,
       }}
       className={className}
@@ -68,25 +130,26 @@ export function StaggerContainer({
   initialDelay = 0,
   className = "",
   style = {},
-  amount = 0.2,
 }: StaggerContainerProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  const shown = useReveal(ref);
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: staggerDelay,
-        delayChildren: initialDelay,
+        staggerChildren: Math.min(staggerDelay, 0.07),
+        delayChildren: Math.min(initialDelay, 0.1),
       },
     },
   };
 
   return (
     <motion.div
+      ref={ref}
       variants={containerVariants}
       initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount }}
+      animate={shown ? "visible" : "hidden"}
       className={className}
       style={style}
     >
@@ -111,12 +174,12 @@ export function StaggerItem({
   style = {},
 }: StaggerItemProps) {
   const itemVariants = {
-    hidden: { opacity: 0, y: yOffset },
+    hidden: { opacity: 0, y: Math.min(yOffset, MAX_DISTANCE) },
     visible: {
       opacity: 1,
       y: 0,
       transition: {
-        duration,
+        duration: Math.min(duration, MAX_DURATION),
         ease: customEase,
       },
     },
@@ -146,16 +209,18 @@ export function ScaleUpWhenVisible({
   initialScale = 0.94,
   className = "",
   style = {},
-  amount = 0.2,
 }: ScaleUpProps) {
+  // A scale-up from 0.94 made wide panels spill past the screen edge on phones; keep it subtle.
+  const ref = useRef<HTMLDivElement>(null);
+  const shown = useReveal(ref);
   return (
     <motion.div
-      initial={{ opacity: 0, scale: initialScale }}
-      whileInView={{ opacity: 1, scale: 1 }}
-      viewport={{ once: true, amount }}
+      ref={ref}
+      initial={{ opacity: 0, y: 12, scale: Math.max(initialScale, 0.985) }}
+      animate={shown ? { opacity: 1, y: 0, scale: 1 } : undefined}
       transition={{
-        duration,
-        delay,
+        duration: Math.min(duration, MAX_DURATION),
+        delay: Math.min(delay, MAX_DELAY),
         ease: customEase,
       }}
       className={className}

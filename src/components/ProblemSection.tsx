@@ -2,564 +2,245 @@
 
 import React, { useState } from "react";
 import { FadeInWhenVisible, StaggerContainer, StaggerItem } from "./MotionWrappers";
-import FlowacordLogo from "./FlowacordLogo";
-import {
-  Database,
-  MessageSquare,
-  FileSpreadsheet,
-  FileText,
-  CheckCircle2,
-  AlertTriangle,
-  Zap,
-  ArrowRightLeft,
-  Clock,
-} from "lucide-react";
+
+const AMBER = "#FFAA33";
+
+/* Where the numbers live today, and what changes once Flowacord is in place */
+const tools = [
+  {
+    name: "Tally",
+    role: "Accounts",
+    today: "Only on the office computer",
+    connected: "On web and phone too, with FlowBiz",
+  },
+  {
+    name: "Excel",
+    role: "Daily sales register",
+    today: "Typed into Tally a second time",
+    connected: "Entered once in FlowBiz, posted into Tally",
+  },
+  {
+    name: "WhatsApp",
+    role: "Payment follow-ups",
+    today: "Sent by hand, when someone remembers",
+    connected: "FlowBiz sends WhatsApp and email reminders with a payment link",
+  },
+  {
+    name: "Paper register",
+    role: "Attendance",
+    today: "Counted by hand before payroll",
+    connected: "Phone check-in on FlowHRMS, payroll from approved days",
+  },
+];
+
+/* What that costs the business */
+const problems = [
+  {
+    title: "Goods go out to customers who already owe you",
+    text: "Sales and dispatch can't see a customer's balance before they ship.",
+  },
+  {
+    title: "Typing a sale twice invites mistakes",
+    text: "A sale written in a sheet and typed into Tally again can come out different.",
+  },
+  {
+    title: "Payments come in late",
+    text: "Without regular reminders, customers pay when they get around to it.",
+  },
+  {
+    title: "Salaries wait for the register",
+    text: "Payroll can't start until someone has counted every day for every person.",
+  },
+];
 
 export default function ProblemSection() {
-  const [isUnified, setIsUnified] = useState(false);
+  const [isConnected, setIsConnected] = useState(false);
+
+  const toggleButton = (active: boolean, label: string, onClick: () => void, activeStyle: React.CSSProperties) => (
+    <button
+      type="button"
+      aria-pressed={active}
+      onClick={onClick}
+      style={{
+        flex: "1 1 0",
+        minWidth: 0,
+        minHeight: "44px",
+        padding: "8px 10px",
+        borderRadius: "9999px",
+        fontSize: "13px",
+        fontWeight: 600,
+        lineHeight: 1.2,
+        fontFamily: "var(--font-sans)",
+        borderWidth: "1px",
+        borderStyle: "solid",
+        borderColor: "transparent",
+        color: "var(--text-gray-300)",
+        backgroundColor: "transparent",
+        transition: "background-color 0.2s, color 0.2s, border-color 0.2s",
+        ...(active ? activeStyle : {}),
+      }}
+    >
+      {label}
+    </button>
+  );
 
   return (
-    <section id="problem" style={{ padding: "110px 0 90px 0", borderBottom: "1px solid var(--border-subtle)" }}>
+    <section
+      id="problem"
+      style={{
+        padding: "clamp(64px, 9vw, 110px) 0 clamp(56px, 8vw, 90px)",
+        borderBottom: "1px solid var(--border-subtle)",
+      }}
+    >
       <div className="site-wrapper">
-        {/* Section Header */}
-        <FadeInWhenVisible amount={0.25} style={{ textAlign: "center", marginBottom: "64px" }}>
-          <div className="tag-badge tag-badge-center">
-            <span>01</span>
-            <span style={{ opacity: 0.5 }}>—</span>
-            <span>THE REALITY</span>
-          </div>
-          <h2 className="section-title section-title-center">
-            Your business has software.<br />
-            But is your business truly connected?
+        <FadeInWhenVisible amount={0.25} style={{ textAlign: "center", marginBottom: "clamp(40px, 6vw, 64px)" }}>
+          <h2
+            className="section-title section-title-center"
+            style={{ maxWidth: "760px", marginInline: "auto", textWrap: "balance" }}
+          >
+            Tally, Excel and WhatsApp don&apos;t talk to each other.
           </h2>
           <p className="section-subtitle section-subtitle-center" style={{ marginTop: "16px" }}>
-            Most businesses run on Tally for accounts, spreadsheets for inventory, and WhatsApp for sales.
-            Yet none of them communicate with each other, creating costly operational silos and leadership blind spots.
+            So someone types the same numbers into each one. You only see where you stand at month-end.
           </p>
         </FadeInWhenVisible>
 
-        {/* 2-Column Layout: Systems Architecture Diagram on Left, 4 Enterprise Cards on Right */}
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))",
-            gap: "54px",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(340px, 100%), 1fr))",
+            gap: "clamp(32px, 5vw, 54px)",
             alignItems: "center",
           }}
         >
-          {/* Left: Real-World Systems Architecture & Operational Matrix */}
-          <FadeInWhenVisible direction="right" distance={40} amount={0.25}>
+          {/* Before / after view of the four places business data usually sits */}
+          <FadeInWhenVisible amount={0.25} style={{ minWidth: 0 }}>
             <div
               style={{
-                position: "relative",
                 width: "100%",
                 maxWidth: "520px",
                 margin: "0 auto",
                 backgroundColor: "#0B091E",
                 border: "1px solid rgba(159, 142, 244, 0.2)",
                 borderRadius: "20px",
-                padding: "22px 20px",
-                boxShadow: "0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(113, 102, 243, 0.08)",
-                overflow: "hidden",
+                padding: "clamp(16px, 4vw, 24px)",
+                boxShadow: "0 20px 50px rgba(0, 0, 0, 0.5)",
               }}
             >
-              {/* Card Window Top Header & Live Toggle */}
               <div
+                role="group"
+                aria-label="Compare"
                 style={{
                   display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  paddingBottom: "16px",
-                  marginBottom: "18px",
-                  borderBottom: "1px solid rgba(159, 142, 244, 0.12)",
-                  flexWrap: "wrap",
-                  gap: "10px",
+                  gap: "4px",
+                  width: "100%",
+                  padding: "4px",
+                  borderRadius: "9999px",
+                  backgroundColor: "rgba(7, 6, 20, 0.8)",
+                  border: "1px solid rgba(159, 142, 244, 0.22)",
                 }}
               >
-                <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                  <div style={{ display: "flex", gap: "5px" }}>
-                    <span style={{ width: "9px", height: "9px", borderRadius: "50%", backgroundColor: "rgba(255, 95, 87, 0.85)" }} />
-                    <span style={{ width: "9px", height: "9px", borderRadius: "50%", backgroundColor: "rgba(254, 188, 46, 0.85)" }} />
-                    <span style={{ width: "9px", height: "9px", borderRadius: "50%", backgroundColor: "rgba(40, 200, 64, 0.85)" }} />
-                  </div>
-                  <span
-                    style={{
-                      fontFamily: "var(--font-mono)",
-                      fontSize: "11px",
-                      fontWeight: 600,
-                      color: "var(--text-gray-400)",
-                      letterSpacing: "0.04em",
-                      marginLeft: "4px",
-                    }}
-                  >
-                    SYSTEM TOPOLOGY // {isUnified ? "CONNECTED" : "ISOLATED"}
-                  </span>
-                </div>
-
-                {/* Interactive State Toggle */}
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    backgroundColor: "rgba(7, 6, 20, 0.8)",
-                    borderRadius: "9999px",
-                    padding: "3px",
-                    border: "1px solid rgba(159, 142, 244, 0.22)",
-                  }}
-                >
-                  <button
-                    type="button"
-                    onClick={() => setIsUnified(false)}
-                    style={{
-                      padding: "5px 12px",
-                      borderRadius: "9999px",
-                      fontSize: "11px",
-                      fontWeight: 600,
-                      fontFamily: "var(--font-sans)",
-                      color: !isUnified ? "#FFAA33" : "var(--text-gray-400)",
-                      backgroundColor: !isUnified ? "rgba(255, 170, 51, 0.16)" : "transparent",
-                      border: !isUnified ? "1px solid rgba(255, 170, 51, 0.35)" : "1px solid transparent",
-                      cursor: "pointer",
-                      transition: "all 0.2s",
-                    }}
-                  >
-                    Fragmented Reality
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setIsUnified(true)}
-                    style={{
-                      padding: "5px 12px",
-                      borderRadius: "9999px",
-                      fontSize: "11px",
-                      fontWeight: 600,
-                      fontFamily: "var(--font-sans)",
-                      color: isUnified ? "#00FF88" : "var(--text-gray-400)",
-                      backgroundColor: isUnified ? "rgba(0, 255, 136, 0.16)" : "transparent",
-                      border: isUnified ? "1px solid rgba(0, 255, 136, 0.4)" : "1px solid transparent",
-                      boxShadow: isUnified ? "0 0 12px rgba(0, 255, 136, 0.25)" : "none",
-                      cursor: "pointer",
-                      transition: "all 0.2s",
-                    }}
-                  >
-                    Flowacord Unified
-                  </button>
-                </div>
+                {toggleButton(!isConnected, "Today", () => setIsConnected(false), {
+                  color: AMBER,
+                  backgroundColor: "rgba(255, 170, 51, 0.14)",
+                  borderColor: "rgba(255, 170, 51, 0.35)",
+                })}
+                {toggleButton(isConnected, "With Flowacord", () => setIsConnected(true), {
+                  color: "#FFFFFF",
+                  backgroundColor: "rgba(113, 102, 243, 0.3)",
+                  borderColor: "rgba(206, 180, 245, 0.45)",
+                })}
               </div>
 
-              {/* 4 Application Nodes Matrix with Central Hub */}
-              <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-                {/* Top Row Nodes: TallyPrime & WhatsApp */}
-                <div className="topology-cards-grid">
-                  {/* Node 1: TallyPrime */}
-                  <div
+              <p
+                aria-live="polite"
+                style={{
+                  margin: "16px 0",
+                  fontSize: "14px",
+                  lineHeight: 1.5,
+                  color: "var(--text-gray-100)",
+                }}
+              >
+                {isConnected
+                  ? "Tally stays where it is. Each entry is made once."
+                  : "Nothing connects these four. Numbers are copied between them by hand."}
+              </p>
+
+              <ul
+                style={{
+                  listStyle: "none",
+                  display: "grid",
+                  gridTemplateColumns: "repeat(auto-fit, minmax(min(170px, 100%), 1fr))",
+                  gap: "12px",
+                }}
+              >
+                {tools.map((tool) => (
+                  <li
+                    key={tool.name}
                     style={{
+                      minWidth: 0,
                       backgroundColor: "rgba(7, 6, 20, 0.7)",
-                      border: isUnified ? "1px solid rgba(0, 255, 136, 0.28)" : "1px solid rgba(255, 170, 51, 0.25)",
+                      border: isConnected
+                        ? "1px solid rgba(206, 180, 245, 0.35)"
+                        : "1px solid rgba(255, 170, 51, 0.25)",
                       borderRadius: "12px",
                       padding: "14px",
-                      transition: "all 0.3s cubic-bezier(0.22, 1, 0.36, 1)",
-                      boxShadow: isUnified ? "0 4px 18px rgba(0, 255, 136, 0.08)" : "0 4px 16px rgba(0, 0, 0, 0.3)",
+                      transition: "border-color 0.25s ease",
                     }}
                   >
-                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "8px" }}>
-                      <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                        <div style={{ width: "28px", height: "28px", borderRadius: "6px", backgroundColor: "rgba(59, 130, 246, 0.16)", border: "1px solid rgba(59, 130, 246, 0.35)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                          <Database size={14} color="#60A5FA" />
-                        </div>
-                        <div>
-                          <div style={{ fontSize: "12px", fontWeight: 700, color: "#FFFFFF" }}>TallyPrime</div>
-                          <div style={{ fontSize: "10px", color: "var(--text-gray-400)" }}>Financial Ledger</div>
-                        </div>
-                      </div>
-                      <span
-                        style={{
-                          fontSize: "9px",
-                          fontFamily: "var(--font-mono)",
-                          fontWeight: 700,
-                          padding: "2px 7px",
-                          borderRadius: "4px",
-                          backgroundColor: isUnified ? "rgba(0, 255, 136, 0.14)" : "rgba(255, 170, 51, 0.14)",
-                          color: isUnified ? "#00FF88" : "#FFAA33",
-                          border: isUnified ? "1px solid rgba(0, 255, 136, 0.3)" : "1px solid rgba(255, 170, 51, 0.3)",
-                        }}
-                      >
-                        {isUnified ? "2-WAY SYNC" : "PC-01 LOCKED"}
-                      </span>
-                    </div>
-                    <div style={{ fontSize: "11px", color: isUnified ? "var(--text-gray-100)" : "var(--text-gray-400)", lineHeight: "1.4" }}>
-                      {isUnified ? "✓ Auto-generates sales & tax vouchers" : "⚠ Ledger numbers isolated on back-office PC"}
-                    </div>
-                  </div>
-
-                  {/* Node 2: WhatsApp */}
-                  <div
-                    style={{
-                      backgroundColor: "rgba(7, 6, 20, 0.7)",
-                      border: isUnified ? "1px solid rgba(0, 255, 136, 0.28)" : "1px solid rgba(255, 170, 51, 0.25)",
-                      borderRadius: "12px",
-                      padding: "14px",
-                      transition: "all 0.3s cubic-bezier(0.22, 1, 0.36, 1)",
-                      boxShadow: isUnified ? "0 4px 18px rgba(0, 255, 136, 0.08)" : "0 4px 16px rgba(0, 0, 0, 0.3)",
-                    }}
-                  >
-                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "8px" }}>
-                      <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                        <div style={{ width: "28px", height: "28px", borderRadius: "6px", backgroundColor: "rgba(37, 211, 102, 0.16)", border: "1px solid rgba(37, 211, 102, 0.35)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                          <MessageSquare size={14} color="#25D366" />
-                        </div>
-                        <div>
-                          <div style={{ fontSize: "12px", fontWeight: 700, color: "#FFFFFF" }}>WhatsApp</div>
-                          <div style={{ fontSize: "10px", color: "var(--text-gray-400)" }}>Sales & Orders</div>
-                        </div>
-                      </div>
-                      <span
-                        style={{
-                          fontSize: "9px",
-                          fontFamily: "var(--font-mono)",
-                          fontWeight: 700,
-                          padding: "2px 7px",
-                          borderRadius: "4px",
-                          backgroundColor: isUnified ? "rgba(0, 255, 136, 0.14)" : "rgba(255, 170, 51, 0.14)",
-                          color: isUnified ? "#00FF88" : "#FFAA33",
-                          border: isUnified ? "1px solid rgba(0, 255, 136, 0.3)" : "1px solid rgba(255, 170, 51, 0.3)",
-                        }}
-                      >
-                        {isUnified ? "AUTOMATED" : "UNRECORDED"}
-                      </span>
-                    </div>
-                    <div style={{ fontSize: "11px", color: isUnified ? "var(--text-gray-100)" : "var(--text-gray-400)", lineHeight: "1.4" }}>
-                      {isUnified ? "✓ Dispatches PDF invoices & UPI payment links" : "⚠ Customer orders trapped in personal chats"}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Center Connection Engine / Bottleneck Bridge */}
-                <div
-                  style={{
-                    padding: "16px 18px",
-                    borderRadius: "14px",
-                    backgroundColor: isUnified ? "rgba(113, 102, 243, 0.14)" : "rgba(255, 170, 51, 0.08)",
-                    border: isUnified ? "1px solid rgba(206, 180, 245, 0.4)" : "1px dashed rgba(255, 170, 51, 0.35)",
-                    boxShadow: isUnified ? "0 4px 24px rgba(113, 102, 243, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.2)" : "none",
-                    transition: "all 0.3s cubic-bezier(0.22, 1, 0.36, 1)",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    gap: "14px",
-                  }}
-                >
-                  <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+                    <div style={{ fontSize: "14px", fontWeight: 700, color: "var(--text-white)" }}>{tool.name}</div>
+                    <div style={{ fontSize: "12px", color: "var(--text-gray-300)", marginTop: "2px" }}>{tool.role}</div>
                     <div
                       style={{
-                        width: "38px",
-                        height: "38px",
-                        borderRadius: "10px",
-                        backgroundColor: isUnified ? "var(--brand-primary)" : "#1E1810",
-                        border: isUnified ? "1.5px solid rgba(206, 180, 245, 0.6)" : "1px solid rgba(255, 170, 51, 0.4)",
-                        boxShadow: isUnified ? "0 0 18px rgba(113, 102, 243, 0.65)" : "none",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        flexShrink: 0,
-                        transition: "all 0.3s",
+                        marginTop: "10px",
+                        fontSize: "13px",
+                        lineHeight: 1.45,
+                        color: isConnected ? "var(--brand-light)" : AMBER,
                       }}
                     >
-                      {isUnified ? (
-                        <Zap size={19} color="#FFFFFF" />
-                      ) : (
-                        <AlertTriangle size={18} color="#FFAA33" />
-                      )}
+                      {isConnected ? tool.connected : tool.today}
                     </div>
-                    <div>
-                      <div
-                        style={{
-                          fontFamily: "var(--font-sans)",
-                          fontSize: "12px",
-                          fontWeight: 700,
-                          color: isUnified ? "#FFFFFF" : "#FFAA33",
-                          letterSpacing: "0.02em",
-                          display: "flex",
-                          alignItems: "center",
-                          gap: "8px",
-                        }}
-                      >
-                        {isUnified ? "FLOWACORD UNIFIED ENGINE" : "MANUAL DATA BOTTLENECK"}
-                        <span
-                          style={{
-                            fontSize: "9px",
-                            padding: "1px 6px",
-                            borderRadius: "4px",
-                            backgroundColor: isUnified ? "rgba(0, 255, 136, 0.2)" : "rgba(255, 170, 51, 0.2)",
-                            color: isUnified ? "#00FF88" : "#FFAA33",
-                            fontFamily: "var(--font-mono)",
-                          }}
-                        >
-                          {isUnified ? "LIVE FLOW" : "NO SYNC"}
-                        </span>
-                      </div>
-                      <div style={{ fontSize: "11px", color: "var(--text-gray-300)", marginTop: "3px", lineHeight: "1.4" }}>
-                        {isUnified
-                          ? "Harmonizing Tally, WhatsApp, stock & billing into a single connected flow."
-                          : "Zero automated communication between tools. Teams manually re-type numbers."}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div
-                    style={{
-                      flexShrink: 0,
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      width: "30px",
-                      height: "30px",
-                      borderRadius: "50%",
-                      backgroundColor: isUnified ? "rgba(113, 102, 243, 0.25)" : "rgba(255, 170, 51, 0.12)",
-                      color: isUnified ? "var(--brand-light)" : "#FFAA33",
-                    }}
-                  >
-                    <ArrowRightLeft size={15} />
-                  </div>
-                </div>
-
-                {/* Bottom Row Nodes: Spreadsheets & Physical Paper */}
-                <div className="topology-cards-grid">
-                  {/* Node 3: Spreadsheets */}
-                  <div
-                    style={{
-                      backgroundColor: "rgba(7, 6, 20, 0.7)",
-                      border: isUnified ? "1px solid rgba(0, 255, 136, 0.28)" : "1px solid rgba(255, 170, 51, 0.25)",
-                      borderRadius: "12px",
-                      padding: "14px",
-                      transition: "all 0.3s cubic-bezier(0.22, 1, 0.36, 1)",
-                      boxShadow: isUnified ? "0 4px 18px rgba(0, 255, 136, 0.08)" : "0 4px 16px rgba(0, 0, 0, 0.3)",
-                    }}
-                  >
-                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "8px" }}>
-                      <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                        <div style={{ width: "28px", height: "28px", borderRadius: "6px", backgroundColor: "rgba(16, 185, 129, 0.16)", border: "1px solid rgba(16, 185, 129, 0.35)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                          <FileSpreadsheet size={14} color="#34D399" />
-                        </div>
-                        <div>
-                          <div style={{ fontSize: "12px", fontWeight: 700, color: "#FFFFFF" }}>Excel Sheets</div>
-                          <div style={{ fontSize: "10px", color: "var(--text-gray-400)" }}>Inventory & Ops</div>
-                        </div>
-                      </div>
-                      <span
-                        style={{
-                          fontSize: "9px",
-                          fontFamily: "var(--font-mono)",
-                          fontWeight: 700,
-                          padding: "2px 7px",
-                          borderRadius: "4px",
-                          backgroundColor: isUnified ? "rgba(0, 255, 136, 0.14)" : "rgba(255, 170, 51, 0.14)",
-                          color: isUnified ? "#00FF88" : "#FFAA33",
-                          border: isUnified ? "1px solid rgba(0, 255, 136, 0.3)" : "1px solid rgba(255, 170, 51, 0.3)",
-                        }}
-                      >
-                        {isUnified ? "AUTO-SYNCED" : "VERSION LAG"}
-                      </span>
-                    </div>
-                    <div style={{ fontSize: "11px", color: isUnified ? "var(--text-gray-100)" : "var(--text-gray-400)", lineHeight: "1.4" }}>
-                      {isUnified ? "✓ Real-time stock counts updated upon dispatch" : "⚠ Conflicting versions (v3_final_edit.xlsx)"}
-                    </div>
-                  </div>
-
-                  {/* Node 4: Paperwork */}
-                  <div
-                    style={{
-                      backgroundColor: "rgba(7, 6, 20, 0.7)",
-                      border: isUnified ? "1px solid rgba(0, 255, 136, 0.28)" : "1px solid rgba(255, 170, 51, 0.25)",
-                      borderRadius: "12px",
-                      padding: "14px",
-                      transition: "all 0.3s cubic-bezier(0.22, 1, 0.36, 1)",
-                      boxShadow: isUnified ? "0 4px 18px rgba(0, 255, 136, 0.08)" : "0 4px 16px rgba(0, 0, 0, 0.3)",
-                    }}
-                  >
-                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "8px" }}>
-                      <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                        <div style={{ width: "28px", height: "28px", borderRadius: "6px", backgroundColor: "rgba(168, 85, 247, 0.16)", border: "1px solid rgba(168, 85, 247, 0.35)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                          <FileText size={14} color="#C084FC" />
-                        </div>
-                        <div>
-                          <div style={{ fontSize: "12px", fontWeight: 700, color: "#FFFFFF" }}>Physical Paper</div>
-                          <div style={{ fontSize: "10px", color: "var(--text-gray-400)" }}>Challans & Slips</div>
-                        </div>
-                      </div>
-                      <span
-                        style={{
-                          fontSize: "9px",
-                          fontFamily: "var(--font-mono)",
-                          fontWeight: 700,
-                          padding: "2px 7px",
-                          borderRadius: "4px",
-                          backgroundColor: isUnified ? "rgba(0, 255, 136, 0.14)" : "rgba(255, 170, 51, 0.14)",
-                          color: isUnified ? "#00FF88" : "#FFAA33",
-                          border: isUnified ? "1px solid rgba(0, 255, 136, 0.3)" : "1px solid rgba(255, 170, 51, 0.3)",
-                        }}
-                      >
-                        {isUnified ? "DIGITIZED" : "MANUAL DESK"}
-                      </span>
-                    </div>
-                    <div style={{ fontSize: "11px", color: isUnified ? "var(--text-gray-100)" : "var(--text-gray-400)", lineHeight: "1.4" }}>
-                      {isUnified ? "✓ Digital signoffs, instant receipts & audit trail" : "⚠ Physical receipts waiting for manual re-entry"}
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Bottom Telemetry Status Bar */}
-              <div
-                style={{
-                  marginTop: "16px",
-                  paddingTop: "14px",
-                  borderTop: "1px solid rgba(159, 142, 244, 0.12)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  fontSize: "11px",
-                  fontFamily: "var(--font-mono)",
-                  flexWrap: "wrap",
-                  gap: "8px",
-                }}
-              >
-                <div style={{ display: "flex", alignItems: "center", gap: "6px", color: isUnified ? "#00FF88" : "#FFAA33" }}>
-                  {isUnified ? (
-                    <CheckCircle2 size={14} color="#00FF88" />
-                  ) : (
-                    <AlertTriangle size={14} color="#FFAA33" />
-                  )}
-                  <span>
-                    {isUnified
-                      ? "FLOW STATUS: 100% UNIFIED DATA PIPELINE"
-                      : "FLOW STATUS: 4 CRITICAL BOTTLENECK SILOS"}
-                  </span>
-                </div>
-                <span style={{ color: "var(--text-gray-400)" }}>
-                  {isUnified ? "Zero ERP Replacement" : "18 hrs/week lost in re-entry"}
-                </span>
-              </div>
+                  </li>
+                ))}
+              </ul>
             </div>
           </FadeInWhenVisible>
 
-          {/* Right: 4 Modern Enterprise Problem Cards */}
+          {/* What disconnected tools cost */}
           <StaggerContainer
             staggerDelay={0.12}
             amount={0.2}
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))",
               gap: "20px",
+              minWidth: 0,
             }}
           >
-            {[
-              {
-                code: "01",
-                category: "FINANCIAL ISOLATION",
-                title: "Siloed Tally Accounts",
-                desc: "Accounting numbers stay locked on one back-office PC. Frontline sales and dispatch teams cannot verify customer balances before shipping.",
-                icon: Database,
-              },
-              {
-                code: "02",
-                category: "COMMUNICATION SILO",
-                title: "Unorganized WhatsApp",
-                desc: "Customer inquiries, orders, and payment screenshots remain scattered across employee personal chats with zero centralized company visibility.",
-                icon: MessageSquare,
-              },
-              {
-                code: "03",
-                category: "PROCESS DUPLICATION",
-                title: "Spreadsheet Duplication",
-                desc: "Teams spend hours manually re-entering sales orders, invoices, and stock movements between spreadsheets, causing recurring billing errors.",
-                icon: FileSpreadsheet,
-              },
-              {
-                code: "04",
-                category: "RECONCILIATION LAG",
-                title: "Delayed MIS & Blindspots",
-                desc: "Business owners wait days or weeks for end-of-month reconciliations instead of having immediate, real-time operational clarity.",
-                icon: Clock,
-              },
-            ].map((card, i) => {
-              const CardIcon = card.icon;
-              return (
-                <StaggerItem key={i}>
-                  <div
-                    className="enterprise-card"
+            {problems.map((problem) => (
+              <StaggerItem key={problem.title}>
+                <div
+                  className="enterprise-card"
+                  style={{
+                    padding: "clamp(20px, 3vw, 26px) clamp(18px, 3vw, 24px)",
+                    height: "100%",
+                  }}
+                >
+                  <h3
                     style={{
-                      padding: "26px 24px",
-                      display: "flex",
-                      flexDirection: "column",
-                      justifyContent: "space-between",
-                      height: "100%",
+                      fontSize: "17px",
+                      fontWeight: 700,
+                      color: "var(--text-white)",
+                      marginBottom: "10px",
+                      lineHeight: 1.35,
                     }}
                   >
-                    <div>
-                      {/* Clean Category Bar with Lucide Icon */}
-                      <div
-                        style={{
-                          display: "flex",
-                          justifyContent: "space-between",
-                          alignItems: "center",
-                          marginBottom: "14px",
-                        }}
-                      >
-                        <span
-                          style={{
-                            fontFamily: "var(--font-sans)",
-                            fontSize: "11px",
-                            fontWeight: 600,
-                            color: "var(--brand-secondary)",
-                            letterSpacing: "0.06em",
-                          }}
-                        >
-                          {card.code} — {card.category}
-                        </span>
-                        <div
-                          style={{
-                            width: "32px",
-                            height: "32px",
-                            borderRadius: "8px",
-                            backgroundColor: "rgba(113, 102, 243, 0.12)",
-                            border: "1px solid rgba(206, 180, 245, 0.22)",
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                            color: "var(--brand-light)",
-                          }}
-                        >
-                          <CardIcon size={16} strokeWidth={2.2} />
-                        </div>
-                      </div>
-
-                      <h3
-                        style={{
-                          fontSize: "17px",
-                          fontWeight: 700,
-                          color: "var(--text-white)",
-                          marginBottom: "10px",
-                          lineHeight: 1.35,
-                        }}
-                      >
-                        {card.title}
-                      </h3>
-
-                      <p
-                        style={{
-                          fontSize: "13px",
-                          lineHeight: "1.65",
-                          color: "var(--text-gray-300)",
-                        }}
-                      >
-                        {card.desc}
-                      </p>
-                    </div>
-                  </div>
-                </StaggerItem>
-              );
-            })}
+                    {problem.title}
+                  </h3>
+                  <p style={{ fontSize: "14px", lineHeight: 1.6, color: "var(--text-gray-300)" }}>{problem.text}</p>
+                </div>
+              </StaggerItem>
+            ))}
           </StaggerContainer>
         </div>
       </div>

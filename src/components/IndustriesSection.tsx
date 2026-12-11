@@ -1,150 +1,87 @@
 "use client";
 
 import React from "react";
-import { Factory, Truck, Store, Briefcase, Boxes, Stethoscope } from "lucide-react";
 import { FadeInWhenVisible, StaggerContainer, StaggerItem } from "./MotionWrappers";
 
-export default function IndustriesSection() {
-  const industries = [
-    {
-      icon: Factory,
-      tag: "01",
-      title: "Manufacturing & Engineering",
-      desc: "Connect factory floor job-work, raw material requisitions, and multi-tier purchase approvals directly with your back-office Tally accounting.",
-    },
-    {
-      icon: Boxes,
-      tag: "02",
-      title: "Wholesale & Distribution",
-      desc: "Equip field sales reps with mobile order booking, enforce dealer credit limits, and trigger automated WhatsApp payment reminders.",
-    },
-    {
-      icon: Store,
-      tag: "03",
-      title: "Multi-Branch Retail Chains",
-      desc: "Consolidate inventory visibility across city outlets, monitor daily counter cash receipts, and eliminate stock transfer discrepancies.",
-    },
-    {
-      icon: Briefcase,
-      tag: "04",
-      title: "Professional & Corporate Services",
-      desc: "Track client milestone deliverables, automate recurring retainer invoicing, and streamline consultant expense reimbursement workflows.",
-    },
-    {
-      icon: Truck,
-      tag: "05",
-      title: "Logistics & Transport",
-      desc: "Capture Proof of Delivery (POD) via WhatsApp, manage driver trip expenses on mobile, and automate freight bill generation.",
-    },
-    {
-      icon: Stethoscope,
-      tag: "06",
-      title: "Healthcare & Pharmaceuticals",
-      desc: "Track batch numbers, expiry alerts, MR field visits, chemist order booking, and compliant GST distribution invoicing.",
-    },
-  ];
+// ids are linked from the header nav (HeroNav.tsx); keep them in sync.
+const industries = [
+  {
+    id: "industry-manufacturing",
+    title: "Manufacturing & engineering",
+    desc: "Shop-floor staff check in on their phones, and payroll inputs come from approved attendance.",
+  },
+  {
+    id: "industry-wholesale",
+    title: "Wholesale & distribution",
+    desc: "See what each dealer owes and send WhatsApp reminders with a payment link.",
+  },
+  {
+    id: "industry-retail",
+    title: "Multi-branch retail",
+    desc: "Check sales, cash and bank for every outlet, and choose which outlets each manager can see.",
+  },
+  {
+    id: "industry-services",
+    title: "Professional services",
+    desc: "Follow up on unpaid client invoices with email or WhatsApp reminders and a payment link.",
+  },
+  {
+    id: "industry-logistics",
+    title: "Logistics & transport",
+    desc: "Drivers log trips for travel allowance and attach a photo as proof of each delivery.",
+  },
+  {
+    id: "industry-healthcare",
+    title: "Healthcare & pharma",
+    desc: "Track medical reps' field visits and travel allowance, and see what each chemist owes.",
+  },
+];
 
+export default function IndustriesSection() {
   return (
     <section id="industries" style={{ padding: "100px 0", borderBottom: "1px solid var(--border-subtle)" }}>
       <div className="site-wrapper">
-        {/* Header */}
-        <FadeInWhenVisible amount={0.25} style={{ textAlign: "center", marginBottom: "64px" }}>
-          <div className="tag-badge tag-badge-center">
-            TAILORED INDUSTRY SOLUTIONS
-          </div>
-          <h2 className="section-title section-title-center">
-            Tailored for Indian Enterprise.
-          </h2>
+        <FadeInWhenVisible amount={0.25} style={{ textAlign: "center", marginBottom: "56px" }}>
+          <h2 className="section-title section-title-center">How it fits your industry</h2>
           <p className="section-subtitle section-subtitle-center" style={{ marginTop: "16px" }}>
-            Every industry has unique workflows. Flowacord adapts to your specific operational DNA
-            while keeping your core accounting rock-solid.
+            Your accounting stays in Tally. We set up the rest around the work you do.
           </p>
         </FadeInWhenVisible>
 
-        {/* 6 Industry Cards */}
+        {/* 3 columns on desktop, 2 on tablets, 1 on phones (site-wrapper caps content at 1252px, so never 4) */}
         <StaggerContainer
-          staggerDelay={0.1}
-          amount={0.2}
+          staggerDelay={0.08}
+          amount={0.15}
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-            gap: "24px",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(320px, 100%), 1fr))",
+            gap: "20px",
           }}
         >
-          {industries.map((ind, idx) => {
-            const Icon = ind.icon;
-            return (
-              <StaggerItem key={idx}>
-                <div
-                  className="enterprise-card"
-                  style={{
-                    padding: "30px 24px",
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "space-between",
-                    gap: "16px",
-                    height: "100%",
-                  }}
-                >
-                  <div>
-                    <div
-                      style={{
-                        display: "flex",
-                        justifyContent: "space-between",
-                        alignItems: "center",
-                        marginBottom: "14px",
-                      }}
-                    >
-                      <span
-                        style={{
-                          fontFamily: "var(--font-sans)",
-                          fontSize: "12px",
-                          fontWeight: 700,
-                          color: "var(--brand-secondary)",
-                          letterSpacing: "0.06em",
-                        }}
-                      >
-                        {ind.tag}
-                      </span>
-                      <div
-                        style={{
-                          width: "36px",
-                          height: "36px",
-                          borderRadius: "10px",
-                          backgroundColor: "#16133B",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          color: "var(--brand-light)",
-                          border: "1px solid rgba(159, 142, 244, 0.16)",
-                        }}
-                      >
-                        <Icon size={18} />
-                      </div>
-                    </div>
-
-                    <h3 style={{ fontSize: "18px", fontWeight: 700, color: "var(--text-white)", marginBottom: "8px" }}>
-                      {ind.title}
-                    </h3>
-
-                    <p style={{ fontSize: "13px", lineHeight: "1.65", color: "var(--text-gray-300)" }}>
-                      {ind.desc}
-                    </p>
-                  </div>
-                </div>
-              </StaggerItem>
-            );
-          })}
+          {industries.map((ind) => (
+            <StaggerItem key={ind.id} style={{ minWidth: 0 }}>
+              <div
+                id={ind.id}
+                className="enterprise-card"
+                style={{ scrollMarginTop: "96px", padding: "24px 22px", height: "100%" }}
+              >
+                <h3 style={{ fontSize: "18px", fontWeight: 700, lineHeight: 1.3, color: "var(--text-white)", marginBottom: "8px" }}>
+                  {ind.title}
+                </h3>
+                <p style={{ fontSize: "14px", lineHeight: 1.6, color: "var(--text-gray-300)" }}>{ind.desc}</p>
+              </div>
+            </StaggerItem>
+          ))}
         </StaggerContainer>
 
-        {/* Custom Solutions & Customization Banner (PDF Topic: Custom Solutions & Customization) */}
-        <FadeInWhenVisible delay={0.2} amount={0.2}>
+        <FadeInWhenVisible amount={0.2}>
           <div
             id="custom-solutions"
             className="enterprise-card"
             style={{
-              marginTop: "48px",
-              padding: "36px 32px",
+              scrollMarginTop: "96px",
+              marginTop: "40px",
+              padding: "clamp(24px, 5vw, 36px) clamp(20px, 5vw, 32px)",
               backgroundColor: "#0D0A26",
               borderRadius: "16px",
               border: "1px solid rgba(159, 142, 244, 0.2)",
@@ -152,55 +89,32 @@ export default function IndustriesSection() {
               flexWrap: "wrap",
               alignItems: "center",
               justifyContent: "space-between",
-              gap: "24px",
-              boxShadow: "0 10px 35px rgba(0, 0, 0, 0.5)",
+              gap: "20px 32px",
             }}
           >
-            <div style={{ maxWidth: "680px" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "10px" }}>
-                <span
-                  style={{
-                    fontFamily: "var(--font-sans)",
-                    fontSize: "11px",
-                    fontWeight: 700,
-                    letterSpacing: "0.04em",
-                    color: "var(--brand-light)",
-                    backgroundColor: "rgba(206, 180, 245, 0.12)",
-                    padding: "4px 12px",
-                    borderRadius: "9999px",
-                    border: "1px solid rgba(206, 180, 245, 0.25)",
-                  }}
-                >
-                  CUSTOM SOLUTIONS & ADAPTATION
-                </span>
-                <span style={{ fontSize: "12px", color: "var(--text-gray-400)" }}>Your Business, Your Way</span>
-              </div>
-              <h3 style={{ fontSize: "22px", fontWeight: 700, color: "var(--text-white)", marginBottom: "8px" }}>
-                Need a bespoke module or proprietary workflow?
+            <div style={{ flex: "1 1 420px", minWidth: 0, maxWidth: "680px" }}>
+              <h3 style={{ fontSize: "22px", fontWeight: 700, lineHeight: 1.3, color: "var(--text-white)", marginBottom: "8px" }}>
+                Need something your business does differently?
               </h3>
-              <p style={{ fontSize: "14px", lineHeight: "1.6", color: "var(--text-gray-300)" }}>
-                Technology should adapt to your business — not the other way around. We engineer tailor-made modules,
-                specialized production forms, custom approval hierarchies, and unique third-party API connectors that fit your exact operational DNA.
+              <p style={{ fontSize: "15px", lineHeight: 1.6, color: "var(--text-gray-300)" }}>
+                We build custom modules and connectors for your own workflow, such as a production form, an approval
+                step or a link to another app you use.
               </p>
             </div>
 
-            <div>
-              <a
-                href="#contact"
-                className="btn-primary"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "8px",
-                  padding: "12px 24px",
-                  fontSize: "13px",
-                  fontWeight: 600,
-                  borderRadius: "10px",
-                }}
-              >
-                Discuss Custom Module →
-              </a>
-            </div>
+            <a
+              href="#contact"
+              className="btn-primary"
+              style={{
+                minHeight: "44px",
+                padding: "12px 24px",
+                fontSize: "14px",
+                borderRadius: "10px",
+                maxWidth: "100%",
+              }}
+            >
+              Discuss a custom module
+            </a>
           </div>
         </FadeInWhenVisible>
       </div>
